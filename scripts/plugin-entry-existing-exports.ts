@@ -187,6 +187,11 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
     'PERSONA_PREFIX_SECTION', 'PERSONA_SUFFIX_SECTION', 'TOOL_ORDER_REST', 'joinContextSections',
     'renderContextSections', 'renderContextSnapshot', 'renderPrompt',
   ],
+  // Task fork entries that predate the fork's adoption of this gate in dsh-v0.3.0-rc.2.
+  '@deepseek-ai/dsh-task-agent': ['taskAgentRegistry'],
+  '@deepseek-ai/dsh-task-agent-loop': ['DEFAULT_MAX_PARALLEL_TOOL_CALLS', 'wakeTaskAgent'],
+  '@deepseek-ai/dsh-task-agent-preset-registry': ['parseTaskPresetRevision', 'taskAgentPresetRegistry'],
+  '@deepseek-ai/dsh-task-session': ['taskSessionStore'],
   '@deepseek-ai/dsh-terminal': ['TerminalSessionId'],
   '@deepseek-ai/dsh-terminal-bash': ['BashTerminalBackend', 'PWSH_PROMPT_SETUP'],
   '@deepseek-ai/dsh-terminal-panel': ['GUIDANCE'],

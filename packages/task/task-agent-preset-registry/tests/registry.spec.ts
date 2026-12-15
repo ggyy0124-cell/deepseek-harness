@@ -18,8 +18,9 @@ import { createScope } from '@deepseek-ai/dsh-scope'
 import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import TaskAgentPresetRegistry, {
-  migrateRetiredEntries, parseTaskPresetRevision, taskAgentPresetRegistry, type TaskPresetRevision,
+  parseTaskPresetRevision, taskAgentPresetRegistry, type TaskPresetRevision,
 } from '../src/index.ts'
+import { migrateRetiredEntries } from '../src/retired-entries.ts'
 
 const fixture = (path: string): string => new URL(`./fixtures/${path}`, import.meta.url).href
 const contribution = (tool: string): PresetDefinition['plugins'] => [{ name: fixture('plugins/contribute.js'), config: { tool } }]
