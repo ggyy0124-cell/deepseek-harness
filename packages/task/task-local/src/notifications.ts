@@ -25,7 +25,7 @@ export class TaskNotifications {
    */
   async close(): Promise<void> {
     this.abort.abort()
-    try { await this.pending } catch { /* Delivery failures remain unacknowledged for restart. */ }
+    try { await this.pending } catch (_deliveryFailed) { /* Delivery failures remain unacknowledged for restart. */ }
   }
   private async deliver(): Promise<void> {
     for (const entry of this.db.journal(this.db.notificationCursor(this.providerId), this.batchSize)) {

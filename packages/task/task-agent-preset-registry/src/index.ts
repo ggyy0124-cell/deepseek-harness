@@ -7,13 +7,16 @@
  */
 import { createHash, randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
-import { entryListSchema } from '@deepseek-ai/cordis-plugin-include'
+import { parseEntryYaml, stringifyEntryYaml } from '@deepseek-ai/cordis-plugin-include'
 import AgentPresetRegistry, {
-  entryListProblem, type AgentPreset, type Config, type PresetDefinition,
+  entryListProblem, type AgentPreset, type Config as AgentPresetRegistryConfig, type PresetDefinition,
 } from '@deepseek-ai/dsh-agent-preset-registry'
 import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import { dump, load } from 'js-yaml'
+import { migrateRetiredEntries } from './retired-entries.ts'
 import { z } from 'zod'
+
+/** Task preset registry configuration, identical to the shared registry configuration. */
+export type Config = AgentPresetRegistryConfig
 
 /** Registration ids this registry reserves for recorded revisions; hidden from every roster read. */
 const REVISION_PREFIX = 'task-revision:'
@@ -108,7 +111,7 @@ export class TaskAgentPresetRegistry extends AgentPresetRegistry {
     // The registry rejects the duplicate; the recorded declaration stays the one already registered.
     if (this.declarations.has(definition.id)) return await super.register(definition)
     const baseUrl = this.ctx.baseUrl ?? null
-    const plugins = dump(definition.plugins, { schema: entryListSchema, noRefs: true, lineWidth: -1 })
+    const plugins = stringifyEntryYaml(definition.plugins, { lineWidth: -1 })
     const declaration: Declaration = {
       definition,
       revision: { preset: definition.id, plugins, baseUrl, digest: revisionDigest(definition.id, baseUrl, plugins) },
@@ -173,7 +176,7 @@ export class TaskAgentPresetRegistry extends AgentPresetRegistry {
   private lease(revision: TaskPresetRevision): Lease {
     let lease = this.leases.get(revision.digest)
     if (lease === undefined) {
-      const plugins: unknown = load(revision.plugins, { schema: entryListSchema })
+      const plugins = migrateRetiredEntries(parseEntryYaml(revision.plugins))
       const problem = entryListProblem(plugins)
       if (problem !== undefined) throw new Error(`task preset revision of "${revision.preset}": ${problem}`)
       const registry = this.service.extend({ baseUrl: revision.baseUrl ?? undefined }).get('agentPresets')

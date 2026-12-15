@@ -1,10 +1,10 @@
 /** Footer under the Session: loop counts and speed, token usage and cache hits, and context occupancy. Each reading opens its
  * details in a panel above it, or in a bottom sheet on a phone. */
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import {
-  IconDatabaseOutlineRegular, IconGaugeOutlineRegular, Modal, useAnchoredPosition, useDismissOnOutsidePointer,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+  IconDatabaseOutlineRegular, IconGaugeOutlineRegular, Modal, useDismissOnOutsidePointer,
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { PHONE_QUERY } from '../app/MobileBar.tsx'
 import { useT } from '../i18n/index.ts'
 import { compactCount, formatSpan } from '../support/format.ts'
@@ -17,7 +17,6 @@ import type { RunStats } from '../support/types.ts'
 type Panel = 'session' | 'usage' | 'context'
 
 /** Unplaced panel: laid out but hidden, so the placement can measure it. */
-const MEASURE_STYLE: CSSProperties = { visibility: 'hidden', left: 0, top: 0 }
 /** Ring geometry: 14 px view box, 2 px stroke. */
 const RING_RADIUS = 5.5
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS
@@ -55,7 +54,8 @@ function Reading({ icon, label, name, title, headline, children, open, onOpen, p
   const anchor = useRef<HTMLSpanElement | null>(null)
   const panel = useRef<HTMLDivElement | null>(null)
   const floating = open && !phone
-  const position = useAnchoredPosition({ open: floating, anchorRef: anchor, panelRef: panel, side: 'top', gap: 8, margin: 12 })
+  // CSS anchor positioning places the portaled panel above its reading.
+  const anchorName = `--tw-stat-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   useDismissOnOutsidePointer(anchor, floating, onOpen, panel)
   useEffect(() => {
     if (!floating) return
@@ -67,13 +67,13 @@ function Reading({ icon, label, name, title, headline, children, open, onOpen, p
     return <span className="tw-stat-anchor"><span className="tw-stat">{icon}{label}</span></span>
   }
   return (
-    <span ref={anchor} className="tw-stat-anchor">
+    <span ref={anchor} className="tw-stat-anchor" style={{ anchorName }}>
       <button type="button" className="tw-stat" aria-haspopup="dialog" aria-expanded={open} aria-label={name}
         onClick={() => { onOpen(!open) }}>
         {icon}{label}
       </button>
       {floating && createPortal(
-        <div ref={panel} className="tw-stat-panel" role="dialog" aria-label={title} style={position ?? MEASURE_STYLE}>
+        <div ref={panel} className="tw-stat-panel" role="dialog" aria-label={title} style={{ positionAnchor: anchorName }}>
           <div className="tw-stat-panel-title">
             <span className="tw-stat-panel-name">{icon}{title}</span>
             {headline !== undefined && <span className="tw-stat-panel-value">{headline}</span>}

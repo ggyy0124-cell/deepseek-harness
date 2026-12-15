@@ -1,8 +1,7 @@
 /** Task preset declarations follow the Web declarations except for the reviewed Task delegation limits. */
 import { readFile } from 'node:fs/promises'
 import { basename } from 'node:path'
-import { entryListSchema } from '@deepseek-ai/cordis-plugin-include'
-import { load } from 'js-yaml'
+import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
 import { describe, expect, it } from 'vitest'
 
 type Row = { id?: string; name?: string; disabled?: unknown; config?: unknown }
@@ -16,7 +15,7 @@ async function presetPatches(dir: string): Promise<string[]> {
 
 /** The single declaration row one preset patch file inserts. */
 async function declaration(dir: string, file: string): Promise<Row & { config: { id: string; plugins: Row[] } }> {
-  const patch = load(await readFile(new URL(`presets/${file}`, bundle(dir)), 'utf8'), { schema: entryListSchema }) as [{ insert: [Row & { config: { id: string; plugins: Row[] } }] }]
+  const patch = parseEntryYaml(await readFile(new URL(`presets/${file}`, bundle(dir)), 'utf8')) as [{ insert: [Row & { config: { id: string; plugins: Row[] } }] }]
   expect(patch).toHaveLength(1)
   expect(patch[0].insert).toHaveLength(1)
   return patch[0].insert[0]

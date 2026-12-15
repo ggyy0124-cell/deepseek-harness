@@ -4,7 +4,7 @@ import clsx from 'clsx'
 import {
   IconChevronRightOutlineRegular, IconDataOutlineRegular, IconGaugeOutlineRegular, IconListPenOutlineRegular, IconPanelLeftOutlineRegular,
   IconPlayOutlineRegular, IconQuestionOutlineRegular, IconQueueOutlineRegular, IconSettingsOutlineRegular, Tag,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { definitionTitle, formatTime } from '../support/format.ts'
 import { Link, paths, useRouter } from '../support/router.tsx'

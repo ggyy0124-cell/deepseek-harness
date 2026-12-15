@@ -1,6 +1,8 @@
 /** Task Profile replacement for the shared Session provider. */
 import type { Context } from '@deepseek-ai/cordis'
-import SessionStore, { type CreateSessionOptions, type PrepareSessionOptions, type Session, type SessionForkSource, type SessionId, type SessionSeq } from '@deepseek-ai/dsh-session'
+import type { Session as SessionInterface, SessionConstructionOptions, SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionData } from '@deepseek-ai/dsh-session-data'
+import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
 
 interface MutationPolicy {
   readonly owns: (id: SessionId) => boolean
@@ -32,26 +34,14 @@ export class TaskSessionStore extends SessionStore {
     for (const policy of this.mutationPolicies) if (policy.owns(id)) policy.assert(id)
   }
 
-  override create(id?: SessionId, options?: CreateSessionOptions): Session {
-    if (id !== undefined) this.assertWritable(id)
-    return super.create(id, options)
+  override prepare(data: SessionData, options: SessionConstructionOptions): Session {
+    this.assertWritable(data.header.id)
+    return super.prepare(data, options)
   }
 
-  override prepare(id?: SessionId, options?: PrepareSessionOptions): Session {
-    if (id !== undefined) this.assertWritable(id)
-    return super.prepare(id, options)
-  }
-
-  override enter(session: Session): () => void {
+  override enter(session: SessionInterface): () => void {
     this.assertWritable(session.id)
     return super.enter(session)
-  }
-
-  override fork(source: SessionForkSource, boundary?: SessionSeq, childSessionId?: SessionId): Session {
-    const sourceId = typeof source === 'string' ? source : source.id
-    this.assertWritable(sourceId)
-    if (childSessionId !== undefined) this.assertWritable(childSessionId)
-    return super.fork(source, boundary, childSessionId)
   }
 }
 

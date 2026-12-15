@@ -1,6 +1,6 @@
 /** Content panels of the record inspector: message preview and raw blocks, tool arguments, results and schema, timing and token usage. */
 import clsx from 'clsx'
-import { IconChevronRightOutlineRegular, IconCodeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconChevronRightOutlineRegular, IconCodeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { bytes, formatMillis } from '../support/format.ts'
 import { assistantTimings, parseContainer } from '../support/presentation.ts'

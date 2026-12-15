@@ -2,7 +2,7 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import {
   IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconFlatListOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT, type Messages } from '../i18n/index.ts'
 import { setRecordedDuration, useRecordedDuration } from '../support/axis.ts'
 import { compactCount, elapsed, formatSpan } from '../support/format.ts'

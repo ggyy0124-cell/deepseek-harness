@@ -1,7 +1,7 @@
 /** Form controls generated from plugin JSON Schemas, including the Task `x-dsh-widget` annotations. */
 import { useEffect, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import { Button, IconRefreshOutlineRegular, Pill, Switch, Tag } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconRefreshOutlineRegular, Pill, Switch, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { sendOnEnter } from '../support/keys.ts'
 import type { Json } from '../support/types.ts'
@@ -171,7 +171,7 @@ export function validateSchema(node: SchemaNode, value: Json | undefined, root: 
     if (typeof resolved['pattern'] === 'string') {
       try {
         if (!new RegExp(resolved['pattern'], 'u').test(value)) errors.set(path, messages.invalid)
-      } catch {
+      } catch (_patternUnsupported) {
         // An ECMAScript-incompatible pattern stays a server-side check.
       }
     }

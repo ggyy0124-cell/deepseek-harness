@@ -15,16 +15,17 @@ import {
   type SessionPersistenceStatOptions,
 } from '@deepseek-ai/dsh-session-persistence'
 import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
+import { Config as JsonlConfig } from '@deepseek-ai/dsh-session-persistence-jsonl'
 import { taskSessionStore } from '@deepseek-ai/dsh-task-session'
 
 /** Task JSONL persistence plugin label. */
 export const name = 'task-session-persistence-jsonl'
 
 /** Task JSONL configuration, identical to the shared backend configuration. */
-export type Config = JsonlSessionPersistence.Config
+export type Config = JsonlConfig
 
 /** Loader schema of the shared backend: storage root, physical encoding, and listing concurrency. */
-export const Config = JsonlSessionPersistence.Config
+export const Config = JsonlConfig
 
 /** `sessionPersistence` provider that checks Task Session authority before the shared backend takes write ownership. */
 class TaskJsonlSessionPersistence extends SessionPersistence {

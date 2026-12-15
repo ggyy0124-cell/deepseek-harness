@@ -1,6 +1,6 @@
 /** Markdown rendering with localized code-card chrome. */
 import { useMemo } from 'react'
-import { MarkdownText, type MarkdownLabels } from '@deepseek-ai/dsh-client-ui-primitives'
+import { MarkdownText, type MarkdownLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 
 /** Render Markdown from plugins and the Agent; raw HTML and unsafe links are disabled by the renderer.

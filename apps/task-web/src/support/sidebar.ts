@@ -51,7 +51,7 @@ export function updateSidebarLayout(patch: Partial<SidebarLayout>): void {
   sidebarLayout.set(next)
   try {
     localStorage.setItem(KEY, JSON.stringify(next))
-  } catch {
+  } catch (_storageUnavailable) {
     // Storage may be unavailable in private windows; the layout still applies to this page.
   }
 }

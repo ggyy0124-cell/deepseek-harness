@@ -39,13 +39,10 @@
       name: '@deepseek-ai/dsh-tool-subagent/model-selection-settings'
     - id: workspace
       name: '@deepseek-ai/dsh-workspace'
-    # Runtime inspection read by the `cordis` preset's `tool-cordis` row. The
-    # inspect providers are process-global, so they register here once for
-    # every preset revision.
+    # Inspection registry plus the process-global Host inspect providers that
+    # every preset's `tool-cordis` row reads.
     - id: cordis-host-runner
       name: '@deepseek-ai/dsh-cordis-host-runner'
-    - id: cordis-inspect-providers
-      name: '@deepseek-ai/dsh-tool-cordis/host'
     - id: task-session
       name: '@deepseek-ai/dsh-task-session'
     - id: task-agent

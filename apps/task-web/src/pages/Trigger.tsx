@@ -1,6 +1,6 @@
 /** Manual trigger dialog: choose an enabled manual definition and submit its input form. */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Button, IconChevronDownOutlineRegular, IconPlayOutlineRegular, Menu, Modal } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconChevronDownOutlineRegular, IconPlayOutlineRegular, Menu, Modal } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useApp, useShared } from '../app/context.tsx'
 import { commandKey, describeFailure } from '../support/connection.ts'

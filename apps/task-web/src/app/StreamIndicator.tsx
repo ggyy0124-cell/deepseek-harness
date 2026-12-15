@@ -1,6 +1,6 @@
 /** Floating indicator of the Task event stream after it loses its connection. */
 import { useRef } from 'react'
-import { ConnectionIndicator, type ConnectionIndicatorState } from '@deepseek-ai/dsh-client-ui-primitives'
+import { ConnectionIndicator, type ConnectionIndicatorState } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useStore } from '../support/store.ts'
 import { useApp } from './context.tsx'

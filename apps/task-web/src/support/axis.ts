@@ -21,7 +21,7 @@ export function setRecordedDuration(value: boolean): void {
   recordedDuration.set(value)
   try {
     localStorage.setItem(KEY, String(value))
-  } catch {
+  } catch (_storageUnavailable) {
     // Storage may be unavailable in private windows; the choice still applies to this page.
   }
 }

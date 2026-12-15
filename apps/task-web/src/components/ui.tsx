@@ -5,7 +5,7 @@ import {
   IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconCopyOutlineRegular,
   IconInfoOutlineRegular, IconWarningOutlineRegular, IconWarningTriangleOutlineRegular, Menu, Tag, Tooltip, writeClipboard,
   type MenuEntry, type TagTone,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { formatTime, utcTitle } from '../support/format.ts'
 import { useStore } from '../support/store.ts'

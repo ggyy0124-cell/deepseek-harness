@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import {
   Button, IconAlarmClockOutlineRegular, IconListPenOutlineRegular, IconPlayOutlineRegular, IconRefreshOutlineRegular, Switch, Tag,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT, type Messages } from '../i18n/index.ts'
 import { useApp, useShared } from '../app/context.tsx'
 import { commandKey, describeFailure } from '../support/connection.ts'

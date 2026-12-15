@@ -1,6 +1,6 @@
 /** Restart action on the result of a failed or cancelled ordinary Run. */
 import { useState } from 'react'
-import { Button, IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useApp } from '../app/context.tsx'
 import { commandKey, describeFailure } from '../support/connection.ts'

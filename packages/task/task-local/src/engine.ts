@@ -1322,10 +1322,10 @@ export class TaskEngine {
   private audit(id: TaskRunId | null, event: string, details: JsonValue): void {
     this.db.log(id, event, this.options.clock(), details)
     this.db.afterCommit(() => {
+      const run = id === null ? undefined : this.db.run(id)
       try {
-        const run = id === null ? undefined : this.db.run(id)
         this.options.log(event, { runId: id, definitionId: run?.definitionId ?? null, sessionId: run?.sessionId ?? null, details })
-      } catch {
+      } catch (_diagnosticSinkFailed) {
         /* Durable journal records survive a failing diagnostic sink. */
       }
     })

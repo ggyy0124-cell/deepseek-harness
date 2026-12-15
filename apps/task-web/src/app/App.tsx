@@ -1,7 +1,7 @@
 /** Application root: login gate, frame, routing, dialogs and toasts. */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { IconPanelLeftOutlineRegular, IconQueueOutlineRegular, IconWarningOutlineRegular, Toast,
-  Button } from '@deepseek-ai/dsh-client-ui-primitives'
+  Button } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import type { TaskConnection } from '../support/connection.ts'
 import type { TaskEventHub } from '../support/events.ts'

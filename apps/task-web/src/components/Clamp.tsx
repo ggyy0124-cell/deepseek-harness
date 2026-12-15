@@ -1,6 +1,6 @@
 /** Fixed-height preview of tall content with an expand control. */
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { IconChevronDownOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconChevronDownOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 
 /** Show at most `maxHeight` pixels of the content until the reader expands it.

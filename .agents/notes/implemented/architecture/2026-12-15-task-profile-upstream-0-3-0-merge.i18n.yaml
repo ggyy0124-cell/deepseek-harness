@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-12-15-task-profile-upstream-0-3-0-merge.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-15-task-profile-upstream-0-3-0-merge.md
+/agent-note-task-profile-adaptation-to-the-upstream-0-3-0-merge:
+  en: 50129dd3903aa2d0
+  zh: 01c04b36af2ef2f1
+/agent-note-task-profile-adaptation-to-the-upstream-0-3-0-merge/problem:
+  en: e7667e0ab476f373
+  zh: 82adc3dd18794e51
+/agent-note-task-profile-adaptation-to-the-upstream-0-3-0-merge/decision:
+  en: ce954e9f4f6cc994
+  zh: 097529272341da23
+/agent-note-task-profile-adaptation-to-the-upstream-0-3-0-merge/alternatives-considered:
+  en: bcf9d05f2ab232f8
+  zh: 488b266b1a56283e
+/agent-note-task-profile-adaptation-to-the-upstream-0-3-0-merge/consequences:
+  en: a649d6ec5fb1091f
+  zh: 9e5968e47bd7abe1

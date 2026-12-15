@@ -1,6 +1,6 @@
 /** Definition lifecycle: availability, retirement progress and the retirement confirmation. */
 import { useState } from 'react'
-import { Button, Checkbox, Modal, Tag } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Checkbox, Modal, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useApp } from '../app/context.tsx'
 import { commandKey, describeFailure, isProblem } from '../support/connection.ts'

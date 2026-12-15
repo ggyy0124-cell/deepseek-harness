@@ -1,6 +1,6 @@
 /** Overview: attention counters, recent Runs, upcoming triggers and execution capacity. */
 import type { ReactNode } from 'react'
-import { IconAlarmClockOutlineRegular, IconPlayOutlineRegular, IconRefreshOutlineRegular, Tag } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconAlarmClockOutlineRegular, IconPlayOutlineRegular, IconRefreshOutlineRegular, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useApp, useShared } from '../app/context.tsx'
 import { definitionTitle, formatTime, relative, runName } from '../support/format.ts'

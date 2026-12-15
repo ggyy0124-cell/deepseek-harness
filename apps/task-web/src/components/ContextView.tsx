@@ -2,7 +2,7 @@
  * which files the Agent touched and what each tool costs. The figures come from the `dsh-context` plugin on the Task host.
  */
 import { useState, type ReactNode } from 'react'
-import { IconGaugeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconGaugeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import {
   billedTokens, cacheHit, CONTEXT_PARTS, fileActivity, sharePercent, shrinkMarkers, toolRows, turnCount,

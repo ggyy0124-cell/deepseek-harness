@@ -5,7 +5,7 @@ import {
   Button, IconApiOutlineRegular, IconCloseOutlineRegular, IconDarkOutlineRegular, IconFollowsystemOutlineRegular, IconInfoOutlineRegular,
   IconLightOutlineRegular, IconLinkOutlineRegular, IconRightUpOutlineRegular, IconSettingsOutlineRegular, IconUserOutlineRegular, Modal,
   Tag,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useApp, type SettingsTab } from '../app/context.tsx'
 import { describeFailure } from '../support/connection.ts'

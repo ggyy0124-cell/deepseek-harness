@@ -3,7 +3,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { createMessage, createSystemMessage, createToolResultMessage, createUserMessage, ToolCallId, type TokenUsage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type Session, type SessionEvent } from '@deepseek-ai/dsh-session'
+import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import type { ArraySessionData } from '@deepseek-ai/dsh-session-data'
+import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@deepseek-ai/dsh-brand'
 import { SessionPersistenceNotFoundError, type SessionHandle } from '@deepseek-ai/dsh-session-persistence'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import * as sessionStats from '@deepseek-ai/dsh-session-stats'
@@ -23,38 +27,40 @@ const signal = new AbortController().signal
 async function harness(units = true, context = false) {
   const ctx = new Context()
   contexts.push(ctx)
+  await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(SessionStore)
   await ctx.plugin(SessionProjectionRegistry)
   if (units) {
     await ctx.plugin(TokenMeter)
     await ctx.plugin(sessionStats)
   }
-  if (context) registerContextUnits(ctx)
-  const session = ctx.sessions.create()
+  if (context) await registerContextUnits(ctx)
+  const session = await createLiveSession(ctx, { id: brandString<SessionId>('stats-session') })
   const stored: SessionEvent[] = []
   ctx.on('session/event', (owner: Session, event: SessionEvent) => { if (owner === session) stored.push(event) })
   const readStored = async (offset: number = 0, length?: number) => ({
     events: stored.slice(offset, length === undefined ? undefined : offset + length), eventState: 'owned' as const,
   })
   const read = vi.fn(readStored)
-  const handle = stub<SessionHandle>({ header: session.header, inheritedEventCount: session.inheritedEventCount, read,
+  const handle = stub<SessionHandle>({ id: session.id, header: session.header, inheritedEventCount: session.inheritedEventCount, read,
     [Symbol.asyncDispose]: async () => {} })
   const open = vi.fn(async () => handle)
   // The reader only needs the identity fields of the engine record.
   const run = { id: 'run-1', sessionId: session.id } as TaskRun
   const tasks = { getRun: vi.fn((id: string) => (id === run.id ? run : undefined)) }
-  const read$ = (cache: RunStatsCache) => readRunStats(tasks, { open }, ctx.sessionProjections, cache, run.id, signal)
+  const folder = { projections: ctx.sessionProjections, sessionData: ctx.sessionData }
+  const read$ = (cache: RunStatsCache) => readRunStats(tasks, { open }, folder, cache, run.id, signal)
     .then(value => runStatsSchema.parse(value))
-  const context$ = (cache: RunStatsCache) => readRunContext(tasks, { open }, ctx.sessionProjections, cache, run.id, signal)
+  const context$ = (cache: RunStatsCache) => readRunContext(tasks, { open }, folder, cache, run.id, signal)
     .then(value => runContextSchema.parse(value))
-  return { ctx, session, stored, read, open, tasks, run, stats: read$, context: context$ }
+  return { ctx, folder, session, stored, read, open, tasks, run, stats: read$, context: context$ }
 }
 
 /** Stand-ins for the `dsh-context` plugin's units: the gateway reads them only by key, so their values are opaque here. */
-function registerContextUnits(ctx: Context) {
+async function registerContextUnits(ctx: Context) {
   const counter = z.object({ steps: z.number() })
   // The plugin's keys are not in the harness projection maps; it registers them the same way.
-  ctx.sessionProjections.register({
+  await ctx.sessionProjections.register({
     key: 'contextTimeline', stateSchema: counter, stateVersion: 1, init: () => ({ steps: 0 }),
     apply: (state: { steps: number }, event: SessionEvent) => (event.type === 'assistant/message' ? { steps: state.steps + 1 } : state),
     wire: {
@@ -63,7 +69,7 @@ function registerContextUnits(ctx: Context) {
         ({ ok: true, requests: Array.from({ length: state.steps }, (_, seq) => ({ seq })), model: undefined }),
     },
   } as never)
-  ctx.sessionProjections.register({
+  await ctx.sessionProjections.register({
     key: 'contextHeaders', stateSchema: counter, stateVersion: 1, init: () => ({ steps: 0 }), apply: (state: { steps: number }) => state,
     wire: { viewSchema: z.any(), view: () => ({ headers: [] }) },
   } as never)
@@ -101,7 +107,7 @@ describe('Run statistics', () => {
     turn(h.session, 1, usage(100, 20, 300))
     const cache = new RunStatsCache(4)
     const first = await h.stats(cache)
-    const live = h.ctx.sessionProjections.snapshot(h.session).values
+    const live = h.ctx.sessionProjections.getProjections(h.session).values
     expect(first).toMatchObject({ runId: 'run-1', sessionId: h.session.id, asOfSeq: h.stored.length - 1,
       session: live.sessionStats, usage: { uncachedInputTokens: 100, outputTokens: 20, cacheReadTokens: 300, cacheWriteTokens: 0 },
       context: { pressureTokens: 400, projectedTokens: live.contextPressure?.projectedTokens, contextWindow: 1000 },
@@ -117,7 +123,7 @@ describe('Run statistics', () => {
     expect(second.session).toMatchObject({ turns: 2, steps: 2 })
     expect(second.usage).toEqual({ uncachedInputTokens: 150, outputTokens: 30, cacheReadTokens: 750, cacheWriteTokens: 0 })
     expect(second).toMatchObject({ asOfSeq: h.stored.length - 1, context: { pressureTokens: 500 },
-      session: h.ctx.sessionProjections.snapshot(h.session).values.sessionStats })
+      session: h.ctx.sessionProjections.getProjections(h.session).values.sessionStats })
     expect(await h.stats(cache)).toEqual(second)
     expect(h.read).toHaveBeenLastCalledWith(h.stored.length - 1, undefined, { signal })
   })
@@ -135,7 +141,7 @@ describe('Run statistics', () => {
     h.stored.splice(-2)
     expect((await h.stats(cache)).asOfSeq).toBe(h.stored.length - 1)
     expect(offsets().at(-1)).toBe(0)
-    cache.put('other-session', { checkpoint: {}, endSeq: -1, anchor: '' })
+    cache.put('other-session', { data: stub<ArraySessionData>({}), endSeq: -1, anchor: '' })
     await h.stats(cache)
     expect(offsets().at(-1)).toBe(0)
   })
@@ -155,14 +161,14 @@ describe('Run statistics', () => {
   it('rejects unknown Runs and Sessions that storage does not have yet', async () => {
     const h = await harness()
     const cache = new RunStatsCache(2)
-    await expect(readRunStats(h.tasks, { open: h.open }, h.ctx.sessionProjections, cache, 'missing', signal))
+    await expect(readRunStats(h.tasks, { open: h.open }, h.folder, cache, 'missing', signal))
       .rejects.toMatchObject({ status: 404, code: 'not_found' })
     h.open.mockRejectedValueOnce(new SessionPersistenceNotFoundError(h.session.id))
     await expect(h.stats(cache)).rejects.toMatchObject({ status: 409, code: 'session_unavailable' })
     h.open.mockRejectedValueOnce(new Error('disk failure'))
     await expect(h.stats(cache)).rejects.not.toBeInstanceOf(HttpProblem)
     const aborted = AbortSignal.abort()
-    await expect(readRunStats(h.tasks, { open: h.open }, h.ctx.sessionProjections, cache, h.run.id, aborted)).rejects.toThrow()
+    await expect(readRunStats(h.tasks, { open: h.open }, h.folder, cache, h.run.id, aborted)).rejects.toThrow()
   })
 })
 
@@ -186,7 +192,7 @@ describe('Run context insight', () => {
     turn(h.session, 1, usage(100, 20, 300))
     await expect(h.context(new RunStatsCache(2))).rejects.toMatchObject({ status: 404, code: 'context_unavailable' })
     const partial = await harness(false)
-    partial.ctx.sessionProjections.register({
+    await partial.ctx.sessionProjections.register({
       key: 'contextTimeline', stateSchema: z.object({}), stateVersion: 1, init: () => ({}), apply: (state: object) => state,
       wire: { viewSchema: z.any(), view: () => ({ ok: true }) },
     } as never)
@@ -196,7 +202,7 @@ describe('Run context insight', () => {
   it('rejects unknown Runs and Sessions that storage does not have yet', async () => {
     const h = await harness(true, true)
     const cache = new RunStatsCache(2)
-    await expect(readRunContext(h.tasks, { open: h.open }, h.ctx.sessionProjections, cache, 'missing', signal))
+    await expect(readRunContext(h.tasks, { open: h.open }, h.folder, cache, 'missing', signal))
       .rejects.toMatchObject({ status: 404, code: 'not_found' })
     h.open.mockRejectedValueOnce(new SessionPersistenceNotFoundError(h.session.id))
     await expect(h.context(cache)).rejects.toMatchObject({ status: 409, code: 'session_unavailable' })

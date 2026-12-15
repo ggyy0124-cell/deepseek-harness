@@ -45,7 +45,7 @@ import { streamSessionEvents } from './session-events.ts'
 import { streamTaskEvents } from './events.ts'
 import { readTaskTranscript } from './transcript.ts'
 import { readSessionLog } from './session-log.ts'
-import { readRunContext, readRunStats, RunStatsCache } from './stats.ts'
+import { readRunContext, readRunStats, RunStatsCache, type RunLogFolder } from './stats.ts'
 import { downloadSessionAttachment } from './session-attachments.ts'
 import type {} from '@deepseek-ai/dsh-attachment'
 import { executeOperation } from './operations.ts'
@@ -145,6 +145,7 @@ export class TaskApiGateway extends Service {
     'permissionPresets',
     'llm',
     'sessionProjections',
+    'sessionData',
   ]
   static Config: Schema<Config> = Schema.object({
     attachmentRoot: Schema.string().required(),
@@ -185,6 +186,7 @@ export class TaskApiGateway extends Service {
   private readonly authentication: TaskAuthenticationStore
   private readonly throttle: LoginThrottle
   private readonly stats: RunStatsCache
+  private readonly logFolder: RunLogFolder
   private readonly passwordRef: CredentialRef
   private ready = false
   private stopping = false
@@ -214,6 +216,7 @@ export class TaskApiGateway extends Service {
     this.passwordRef = credentialRef(config.passwordLogin.passwordRef)
     this.throttle = new LoginThrottle({ ...config.passwordLogin, clock: Date.now })
     this.stats = new RunStatsCache(config.statsCacheRuns)
+    this.logFolder = { projections: ctx.sessionProjections, sessionData: ctx.sessionData }
     this.authentication = new TaskAuthenticationStore(ctx.credentials, { ...config, clock: Date.now })
   }
   protected async [Service.init](): Promise<void> {
@@ -232,6 +235,8 @@ export class TaskApiGateway extends Service {
       const unregister = this.ctx.webServer.register({
         kind: 'prefix',
         path: prefix,
+        // The gateway authenticates its own device tokens and browser sessions.
+        auth: 'anonymous',
         handler: (request, response) => {
           const work = this.handle(request, response)
           this.pending.set(work, { request, response })
@@ -747,10 +752,10 @@ export class TaskApiGateway extends Service {
               })
               : match.candidate.operationId === 'getRunStats'
                 ? await this.whileConnected(response, signal => readRunStats(this.ctx.tasks, this.ctx.sessionPersistence,
-                  this.ctx.sessionProjections, this.stats, params['runId'] as string, signal))
+                  this.logFolder, this.stats, params['runId'] as string, signal))
                 : match.candidate.operationId === 'getRunContext'
                   ? await this.whileConnected(response, signal => readRunContext(this.ctx.tasks, this.ctx.sessionPersistence,
-                    this.ctx.sessionProjections, this.stats, params['runId'] as string, signal))
+                    this.logFolder, this.stats, params['runId'] as string, signal))
                   : match.candidate.operationId === 'getCatalog' ||
                 match.candidate.operationId === 'checkConfig' ||
                 match.candidate.operationId === 'getOptions'
@@ -819,7 +824,7 @@ export class TaskApiGateway extends Service {
         this.ctx.logger.info(
           `task.api.request ${JSON.stringify({ requestId, operation, status: response.headersSent ? response.statusCode : status, failureCode, durationMs: Date.now() - started })}`,
         )
-      } catch {
+      } catch (_diagnosticSinkFailed) {
         /* Diagnostic exporter failures cannot invalidate an already committed command. */
       }
     }

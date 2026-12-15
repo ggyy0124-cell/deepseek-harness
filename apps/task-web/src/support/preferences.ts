@@ -48,7 +48,7 @@ export function updatePreferences(patch: Partial<Preferences>): void {
   preferences.set(next)
   try {
     localStorage.setItem(KEY, JSON.stringify(next))
-  } catch {
+  } catch (_storageUnavailable) {
     // Storage may be unavailable in private windows; the preference still applies to this page.
   }
 }

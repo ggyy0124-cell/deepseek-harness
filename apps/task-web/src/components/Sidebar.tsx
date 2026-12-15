@@ -1,7 +1,7 @@
 /** Right sidebar of the Run detail page: a tab strip over a scrolling body. It pushes the page aside on wide screens and covers the
  * page's right edge on narrow ones. */
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from 'react'
-import { IconCloseOutlineRegular, IconPanelLeftOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconCloseOutlineRegular, IconPanelLeftOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { clampSidebarWidth, SIDEBAR_WIDTH } from '../support/sidebar.ts'
 import { IconButton } from './ui.tsx'

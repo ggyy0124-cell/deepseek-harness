@@ -5,9 +5,12 @@ import { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
 import { createScope } from '@deepseek-ai/dsh-scope'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import { ToolCallId } from '@deepseek-ai/dsh-llm'
+import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
-import type { ToolRunContext } from '@deepseek-ai/dsh-tools'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import type { ToolExecutionResult, ToolRunContext } from '@deepseek-ai/dsh-tools'
 import type { TaskService, TaskRun, TaskDispatchReceipt } from '@deepseek-ai/dsh-task'
 import * as plugin from '../src/index.ts'
 import { stub } from '../../task-local/tests/stub.ts'
@@ -18,8 +21,11 @@ afterEach(async () => { for (const ctx of contexts.splice(0)) await ctx.fiber.di
 async function setup() {
   const ctx = new Context()
   contexts.push(ctx)
+  await ctx.plugin(MemorySessionDataService)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
+  await ctx.plugin(NativeToolRegistry)
   const dispatch = vi.fn(async (): Promise<TaskDispatchReceipt> => ({
     outcome: 'created', runId: 'child' as TaskRun['id'], sessionId: SessionId('child-session'), changed: false,
   }))
@@ -45,37 +51,40 @@ async function setup() {
   return { ctx, dispatch, fiber, agents }
 }
 
+const toolNames = (ctx: Context, agent: Agent | undefined): string[] => ctx.tools.getAll(agent).map(row => row.name)
+
+async function call(ctx: Context, agent: Agent, id: string, args: Record<string, unknown>): Promise<ToolExecutionResult> {
+  const batch = await ctx.tools.execute({
+    agent, signal: new AbortController().signal,
+    calls: [{ type: 'tool-call', id: ToolCallId(id), name: 'task_dispatch', arguments: JSON.stringify(args) }],
+  })
+  return batch.results[0]!.result
+}
+
 describe('task dispatch tool', () => {
   it('registers only in special-task scopes and removes live registrations on unload', async () => {
     const { ctx, fiber, agents } = await setup()
     const [special, ordinary, unmanaged] = agents
-    expect(ctx.tools.schemas(special).map(schema => schema.name)).toContain('task_dispatch')
-    expect(ctx.tools.schemas(ordinary).map(schema => schema.name)).not.toContain('task_dispatch')
-    expect(ctx.tools.schemas(unmanaged).map(schema => schema.name)).not.toContain('task_dispatch')
+    expect(toolNames(ctx, special)).toContain('task_dispatch')
+    expect(toolNames(ctx, ordinary)).not.toContain('task_dispatch')
+    expect(toolNames(ctx, unmanaged)).not.toContain('task_dispatch')
     await fiber.dispose()
-    expect(ctx.tools.schemas(special).map(schema => schema.name)).not.toContain('task_dispatch')
+    expect(toolNames(ctx, special)).not.toContain('task_dispatch')
   })
   it('delegates exact-Agent input and rejects calls outside that tool scope', async () => {
     const { ctx, dispatch, agents } = await setup()
     const special = agents[0]!
-    const result = await ctx.tools.execute({
-      agent: special, signal: new AbortController().signal, name: 'task_dispatch', callId: ToolCallId('dispatch'),
-      arguments: { request_id: 'bug-1', input_json: '{"id":1}' },
-    })
+    const result = await call(ctx, special, 'dispatch', { request_id: 'bug-1', input_json: '{"id":1}' })
     expect(result.isError).not.toBe(true)
     expect(dispatch).toHaveBeenCalledWith(special.id, 'bug-1', { id: 1 })
     expect(result.content).toEqual([{ type: 'text', text: JSON.stringify({ outcome: 'created', runId: 'child', sessionId: 'child-session', changed: false }) }])
     expect(ctx.tools.get('task_dispatch', special)?.presentCall?.({ request_id: 'bug-1', input_json: '{}' }))
       .toMatchObject({ card: 'generic', title: 'Dispatch business task', kind: 'other' })
     for (const args of [{ request_id: ' ', input_json: '{}' }, { request_id: 'bug-2', input_json: '{' }]) {
-      const malformed = await ctx.tools.execute({ agent: special, signal: new AbortController().signal,
-        name: 'task_dispatch', callId: ToolCallId('invalid'), arguments: args })
+      const malformed = await call(ctx, special, 'invalid', args)
       expect(malformed.isError).toBe(true)
     }
-    const denied = await ctx.tools.execute({
-      agent: agents[1]!, signal: new AbortController().signal, name: 'task_dispatch', callId: ToolCallId('denied'),
-      arguments: { request_id: 'bug-1', input_json: '{"id":1}' },
-    })
+    const denied = await call(ctx, agents[1]!, 'denied', { request_id: 'bug-1', input_json: '{"id":1}' })
     expect(denied.isError).toBe(true)
     expect(dispatch).toHaveBeenCalledTimes(1)
   })

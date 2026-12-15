@@ -3,7 +3,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { Agent, AgentHandle } from '@deepseek-ai/dsh-agent'
 import type {} from '@deepseek-ai/dsh-agent-default-model'
 import { MessageId, createUserMessage, type UserMessage } from '@deepseek-ai/dsh-llm'
-import { Session, SESSION_FORMAT_VERSION, type SessionEvent } from '@deepseek-ai/dsh-session'
+import { SESSION_FORMAT_VERSION, type SessionEvent, type SessionId } from '@deepseek-ai/dsh-session'
 import type {} from '@deepseek-ai/dsh-session-persistence'
 import type {} from '@deepseek-ai/dsh-permission-presets'
 import type {} from '@deepseek-ai/dsh-subagent'
@@ -67,10 +67,8 @@ export class AgentTaskSessions implements TaskSessions {
     signal.throwIfAborted()
     await this.flush(run)
     const reader = await this.ctx.sessionPersistence.open(run.sessionId, 'read')
-    try {
-      const { events } = await reader.read()
-      assertBinding(this.db, Session.create(run.sessionId, events, reader.header), run)
-    } finally { await reader.close() }
+    try { assertBinding(this.db, reader.header.id, run) }
+    finally { await reader.close() }
     const setup = async (agentCtx: Context): Promise<void> => {
       await taskAgentPresetRegistry(this.ctx).mountRevision(agentCtx, revision)
     }
@@ -123,7 +121,7 @@ export class AgentTaskSessions implements TaskSessions {
     if (entries.length === 0) return
     const live = this.handles.get(run.id)
     if (live !== undefined) {
-      assertBinding(this.db, live.agent.session, run)
+      assertBinding(this.db, live.agent.session.id, run)
       await this.ctx.sessions.flush(live.agent.session)
     } else {
       const existing = await this.ctx.sessionPersistence.stat(run.sessionId)
@@ -133,9 +131,7 @@ export class AgentTaskSessions implements TaskSessions {
           cwd: run.config.workspacePath, agentPreset: run.config.preset })
         : await this.ctx.sessionPersistence.open(run.sessionId, 'write')
       try {
-        const { events } = await handle.read()
-        const session = Session.create(run.sessionId, events, handle.header)
-        assertBinding(this.db, session, run)
+        assertBinding(this.db, handle.header.id, run)
         await handle.flush()
       } finally { await handle.close() }
     }
@@ -201,7 +197,7 @@ export class AgentTaskSessions implements TaskSessions {
       await agent.whenIdle()
       signal.throwIfAborted()
       const idleSeq = agent.session.seq
-      const joined = await subagents?.waitForChildren(agent) ?? false
+      const joined = await subagents?.waitForTreeWork(agent) ?? false
       signal.throwIfAborted()
       if (!joined && agent.status === 'idle' && agent.session.seq === idleSeq) return
     }
@@ -246,9 +242,9 @@ export class AgentTaskSessions implements TaskSessions {
 export class TaskChildRecoveryError extends Error {}
 
 /** Compare Task database ownership before opening an Agent or acknowledging a Session barrier. */
-function assertBinding(db: TaskDatabase, session: Session, run: TaskRun): void {
-  const owner = db.forSession(session.id)
-  if (session.id !== run.sessionId || owner?.id !== run.id) {
+function assertBinding(db: TaskDatabase, sessionId: SessionId, run: TaskRun): void {
+  const owner = db.forSession(sessionId)
+  if (sessionId !== run.sessionId || owner?.id !== run.id) {
     throw new Error('task Session binding disagrees with its database')
   }
 }

@@ -1,7 +1,7 @@
 /** Run history: status, kind, definition, business key and time filters over cursor pages. */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Input, Menu, IconChevronDownOutlineRegular, IconQueueOutlineRegular, IconRefreshOutlineRegular, IconSearchOutlineRegular,
-  Pill, Tag } from '@deepseek-ai/dsh-client-ui-primitives'
+  Pill, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { ACTIVE_STATUS_QUERY, useApp, useShared } from '../app/context.tsx'
 import { describeFailure, isProblem, type RequestFailure } from '../support/connection.ts'

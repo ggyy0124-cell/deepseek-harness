@@ -1,6 +1,6 @@
 /** Diagnostics: scheduler, queue, persistence and storage counters plus the live Task event feed. */
 import type { ReactNode } from 'react'
-import { IconRefreshOutlineRegular, Tag } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconRefreshOutlineRegular, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useApp, useShared } from '../app/context.tsx'
 import { bytes, definitionTitle, formatTime, relative, runName, shortId } from '../support/format.ts'

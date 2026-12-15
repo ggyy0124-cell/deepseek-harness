@@ -651,6 +651,16 @@ button.tw-stat:focus-visible { outline: 2px solid var(--dsw-alias-state-business
   max-width: min(400px, calc(100vw - 24px)); padding: 16px; border-radius: var(--dsw-radius-lg); background: var(--dsw-specific-menu);
   backdrop-filter: var(--dsw-menu-backdrop-filter); --dsw-elevation-stroke-color: var(--dsw-alias-border-l1); box-shadow: var(--dsw-elevation-prominent);
   font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); cursor: default;
+  max-height: calc(100vh - 24px); overflow-x: hidden; overflow-y: auto;
+  position-area: top span-right; position-try-fallbacks: --tw-stat-window, flip-block, --tw-stat-viewport;
+  align-self: end; justify-self: start; height: fit-content; min-height: 0; margin: 8px 0;
+}
+@position-try --tw-stat-window {
+  position-area: none; top: 12px; bottom: max(12px, calc(anchor(top) + 8px)); left: 12px; right: 12px; margin: 0;
+  align-self: safe end; justify-self: safe end;
+}
+@position-try --tw-stat-viewport {
+  position-area: none; inset: 12px; margin: 0; align-self: safe start; justify-self: safe start;
 }
 .tw-stat-panel-title {
   margin-bottom: 10px; padding-bottom: 8px; display: flex; justify-content: space-between; gap: 16px; border-bottom: 0.5px solid var(--dsw-alias-border-l2);
@@ -1035,8 +1045,8 @@ button.tw-stat:focus-visible { outline: 2px solid var(--dsw-alias-state-business
   .tw-rightbar-handle { display: none; }
 
   /* The Modal layer pads every edge; a phone shows the wide and medium dialogs as bottom sheets and settings as a full page. */
-  :has(> [role='dialog'].tw-dialog-wide), :has(> [role='dialog'].tw-dialog-medium) { align-items: flex-end; padding: 24px 0 0; }
-  :has(> [role='dialog'].tw-settings-dialog) { padding: 0; }
+  [role='presentation']:has(> [role='dialog'].tw-dialog-wide), [role='presentation']:has(> [role='dialog'].tw-dialog-medium) { align-items: flex-end; padding: 24px 0 0; }
+  [role='presentation']:has(> [role='dialog'].tw-settings-dialog) { padding: 0; }
   [role='dialog'].tw-dialog-wide, [role='dialog'].tw-dialog-medium {
     width: 100%; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: calc(24px + env(safe-area-inset-bottom));
   }

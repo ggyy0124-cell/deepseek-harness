@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import {
   Button, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconCodeOutlineRegular, IconRefreshOutlineRegular,
   IconSearchOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { elapsed, failureText } from '../support/format.ts'
 import { buildLogTree, flattenLog, openByDefault, type LogNode, type SessionLogFeed } from '../support/session-log.ts'

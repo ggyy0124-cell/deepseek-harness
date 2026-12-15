@@ -91,7 +91,7 @@ async function* readEvents<T extends { kind: string; cursor: string }>(
   } finally {
     try {
       await reader.cancel()
-    } catch {
+    } catch (_readerAlreadyFailed) {
       /* An aborted or failed network stream may already have rejected its reader. */
     }
     reader.releaseLock()
