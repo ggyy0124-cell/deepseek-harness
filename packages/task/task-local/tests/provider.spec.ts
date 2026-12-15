@@ -22,6 +22,7 @@ const cleanup: (() => Promise<void>)[] = []
 afterEach(async () => { for (const close of cleanup.splice(0).reverse()) await close() })
 const id = brandString<TaskDefinitionId>('provider-business')
 const request = (value: string) => brandString<TaskRequestId>(value)
+const modelSelection = { provider: 'deepseek', model: 'deepseek-flash' }
 async function fixture(deferred = false, overrides: Partial<TaskDefinition> = {}) {
   let ready = () => {}
   const host = await taskHost(deferred ? (ctx) => {
@@ -93,7 +94,7 @@ describe('Local Task provider', () => {
       runSpecial: async (stage) => {
         const agent = ctx.agents.get(stage.run.sessionId)!
         const next = vi.fn(async () => ({ kind: 'enter' as const, messages: [] }))
-        expect(await ctx.waterfall('agent/pre-step', { agent, turn: 0, step: 0, messages: [], signal: stage.signal }, next)).toEqual({ kind: 'enter', messages: [] })
+        expect(await ctx.waterfall('agent/pre-step', { agent, turn: 0, step: 0, messages: [], signal: stage.signal, modelSelection }, next)).toEqual({ kind: 'enter', messages: [] })
         expect(next).toHaveBeenCalledOnce()
         const result = await ctx.tools.execute({ agent, calls: [{ type: 'tool-call', id: ToolCallId('admitted'), name: 'unknown', arguments: '{}' }], signal: stage.signal })
         expect(JSON.stringify(result)).not.toContain('not admitted')
@@ -197,7 +198,7 @@ describe('Local Task provider', () => {
     const agent = ctx.agents.get(run.sessionId)!
     await expect(ctx.agents.create({ sessionId: SessionId('child'), meta: { parentSession: agent.id } })).rejects.toThrow('dispatch ordinary work')
     const signal = new AbortController().signal
-    expect(await ctx.waterfall('agent/pre-step', { agent, turn: 0, step: 0, messages: [], signal }, async () => ({ kind: 'enter', messages: [] })))
+    expect(await ctx.waterfall('agent/pre-step', { agent, turn: 0, step: 0, messages: [], signal, modelSelection }, async () => ({ kind: 'enter', messages: [] })))
       .toEqual({ kind: 'reject' })
     const result = await ctx.tools.execute({ agent, calls: [{ type: 'tool-call', id: ToolCallId('waiting'), name: 'unknown', arguments: '{}' }], signal })
     expect(JSON.stringify(result)).toContain('not admitted')

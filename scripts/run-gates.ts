@@ -129,6 +129,11 @@ async function main(args: string[]): Promise<number> {
   Object.assign(process.env, workerEnv)
   if (Object.keys(workerEnv).length > 0) console.log(`run-gates: worker settings ${JSON.stringify(workerEnv)}`)
   const gates = gatesForMode(mode)
+  // Task-profile CI keeps upstream jobs whose work it does not need, such as the second coverage shard; they pass with no gates.
+  if (gates.length === 0 && isTaskProfileCiSurface()) {
+    console.log(`run-gates: ${mode} has no gates on the task-profile CI surface.`)
+    return 0
+  }
   return runAggregate(mode, gates, defaultConcurrency(mode, gates.length))
 }
 

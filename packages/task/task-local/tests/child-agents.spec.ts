@@ -246,7 +246,6 @@ describe('Task child Agents', () => {
       delegation: false,
       beforeTask: (ctx) => {
         ctx.provide('subagents', stub<Context['subagents']>({
-          waitForChildren: () => Promise.resolve(false),
           drainDescendants: () => Promise.reject(new Error('child release failed')),
         }))
       },
