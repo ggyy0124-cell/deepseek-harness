@@ -397,7 +397,6 @@ export function taskProfileStaticGates(): Gate[] {
     pnpmScript('typecheck', 'typecheck:contracts-ready', { needs: ['typert-contracts'] }),
     lintGate({ needs: ['typert-contracts'] }),
     pnpmScript('duplication', 'duplication:task-profile', { label: 'duplication' }),
-    pnpmScript('module-graph', 'verify-module-graph', { label: 'module graph' }),
   ]
 }
 

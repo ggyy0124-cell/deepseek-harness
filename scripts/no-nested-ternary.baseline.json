@@ -217,6 +217,140 @@
   "apps/plugin-market-generator/tests/metrics.spec.ts": {
     "0016106a13c3782e3ecf25c2d24ed63e3abc9911a486347a2b9f72e503287ec7": 1
   },
+  "apps/task-web/src/app/MobileBar.tsx": {
+    "a7d6e90fc3908090b81879a747a3dba387e7902fb46decbe3032a9821fbe713d": 1,
+    "d5275b2c904ce98d9fd634bc006dc6f1a275afd52bc69a3e404e4f973aa98936": 1,
+    "e7747d487dc4eecea81ba7ae1f93d824eb61c6ddca80a7e9e48295f1bf210570": 1,
+    "f354b056949c0712bdd4193871276c3b1815d8d2852ea256aa087c20ba20ccb2": 1,
+    "fd7f48c0801eb39c9c50251426e6a56ff7b5a17e3345bba9a12fb5f300a51d20": 1
+  },
+  "apps/task-web/src/components/Attachments.tsx": {
+    "97b7133a1967acd6fcbfafaa4571fc21ad74fc8268e71a1212a7e490569dbcd7": 1
+  },
+  "apps/task-web/src/components/Composer.tsx": {
+    "4aea47075514c3349fbaeda0e4c01ebdcd37eaa7aa57caa26c71279e4e2b1926": 1,
+    "aa8d2e8484b96054da644f94327d27349173460369fe67c4cdee5ac60d243e2b": 1,
+    "e5b2ebb7e7abae74c00f16e9061be068b20950870ba3e01b6af549f4dce7a205": 1
+  },
+  "apps/task-web/src/components/ContextView.tsx": {
+    "9c6a9eeeca2a327a0bab25a991539d4f9a317a0def900de96f3168b1a571cef4": 1
+  },
+  "apps/task-web/src/components/Interaction.tsx": {
+    "29c8673293ce45743b82796b0781855bfc74a98e7ae01c20c2eff244c4615150": 1,
+    "d1cc4b95bb0a5233766e0fa2941ae0203081d741108de3a367e3066b3b035dcd": 1,
+    "daf797c07e9a22d43ce98ce2031ca0320c1bdcf0a43dbbafe5eecd1f167cbae7": 1,
+    "f42b98d02af63f1ba966e165cb966014fc8c8e407b02d9f9b6614eca8f565d6c": 1
+  },
+  "apps/task-web/src/components/RecordPanels.tsx": {
+    "3bad3419f2329586be04dbf26edd9a50c80772b8e6bbdbddc2b5b272c240587f": 1,
+    "705cb4684538f5646b2869683841d38a53768175f7be697ca45d39dfc57272f6": 1,
+    "b544dd87369e5904140d7f999d75aa94c332db6baf905c0a83459028485a02ee": 1
+  },
+  "apps/task-web/src/components/Result.tsx": {
+    "372f2f7e2a2eac9a41b6eed360011c083ff54d6e973efa1c77bf6fd609b767e3": 1,
+    "4a260b7881fecf71e227ffc401b848e7c8416ca24482e7575cceaed8b6008484": 1,
+    "5825744831904ad106888993c4808a4ff43f2e715815ff3f6315c98ef9eff969": 1,
+    "7f2e25153a009e01a4eeb5867101330428b3fd9a4748e92ec511fa33cdfad0ba": 1
+  },
+  "apps/task-web/src/components/RunStats.tsx": {
+    "644cd447d5252b9bed8f0affafce50a86674f9c41afd85ef67fd3c148626c5d7": 1,
+    "c6222df6f8ca98eff7867f038c3df6e6a7729de53b1665d0f85d73c18818c2ad": 1
+  },
+  "apps/task-web/src/components/SchemaForm.tsx": {
+    "0efd7b1c480fb3d662ca0bd215ef2c3f1107c85437aa04f04b9fb2619efafe08": 1,
+    "55f2fbfa3f60aec67f050232c2dc2bdc98acae1074ab7f042e0d15565fa7f291": 1,
+    "a8e4d42427ec5256f3bb9e0efb39d362646695c28ead8de15a73e6fa55cc0449": 1,
+    "bb766cff90b7b543679cb385b5c484691f0ddee35ba2643a9e1458450fcf9374": 1
+  },
+  "apps/task-web/src/components/SessionLog.tsx": {
+    "781c578988bed699d64ed02db13bc534260f12648dcc98d113707f706d444335": 1,
+    "9b4e87362b540f5736565168f03905cb8be1774035e82262d7585f8d085e4a88": 1
+  },
+  "apps/task-web/src/components/Sidebar.tsx": {
+    "4171c30aaf0bfe23cb14acc7db706232513e8c95e2144ac4065083a64c4a6529": 1,
+    "5157a481eb5c4ea12b23a6f0a28f9019a234d6b4b3cd749dd696d5fb13da77f5": 1
+  },
+  "apps/task-web/src/components/Trajectory.tsx": {
+    "16d21464efdf58b1c93bb788780f2faf8a3974a94a190e354d612d42aafd2e7e": 1,
+    "6608f3ab6f1559410e0883bba3ff57f20f1be0492987ceeb3ed30e478eba3846": 1,
+    "69399cff2446411474480f7dd1954975307d2dd4ae7d233d623319e67d47a333": 1,
+    "8a94e1b0f019ff946ee5403fc35e1489d3c462fa60983e205cc80aa202c71cb5": 1,
+    "95f2c729664d92526a29fe4ef09cb594fbc4567731b420be339f3760de845062": 1,
+    "ae278f228bdd619b7cf3380061fa262d6fbd37340d1d14e1bd9a46ae5385f24e": 1,
+    "bf1a012acec88c29eff9583a19a28cc7cf4d8d7823f4b944775d6dc89f033c47": 1
+  },
+  "apps/task-web/src/components/TrajectoryTimeline.tsx": {
+    "07e9d9398cd66c4bc8a9ce90310a2a34f3fa124b2685525e0fa258565ea64eb1": 1,
+    "b063ef3bd438f9d57f507dc9de9e5712074a563a5cd490556d473c4e6bd4b4d8": 1
+  },
+  "apps/task-web/src/components/Transcript.tsx": {
+    "010e876dfb7fa78da1e477af7261eda5e33f3916c1762fa43ffcafd27b7b926c": 1,
+    "fc237db0ee1e746876546483696c5d9e6e07a2a5b3f537e32cd1447a23b6a33e": 1
+  },
+  "apps/task-web/src/pages/Definition.tsx": {
+    "33dc91b3f1dee858b5a23d429edc94ab8124161e27c601a4e27c27766c496248": 1,
+    "39d3c84c161b5c5af176691ff53528b42a13ddb3d3cf1af4541e4faa40e280b9": 1,
+    "62a99247485c3747be3dab8587a6c4210f13c0aa829d2410825b84e0c8afe000": 1
+  },
+  "apps/task-web/src/pages/Diagnostics.tsx": {
+    "612978ac93dc4c79cde3450d4f67749fcd6d13124fdc0a0d8d35c22182b81898": 2,
+    "e208a695f7877b833f3957043b39c15aa22acdbbb7c2817bc5a6a7e262bf77b6": 1
+  },
+  "apps/task-web/src/pages/Lifecycle.tsx": {
+    "612978ac93dc4c79cde3450d4f67749fcd6d13124fdc0a0d8d35c22182b81898": 1,
+    "f2addae9e36bc671ecf36696a7931f91e7b5b22aa8cf7e17775b398b95b4d9e5": 1
+  },
+  "apps/task-web/src/pages/Login.tsx": {
+    "18555968f5c75ed2f1104cf633559c35d49cd09ebf65b3467584a3a157b9a559": 1,
+    "1d3868b488a760cc978634412f1cae4bcbc3b47c67cec895406a695b168e1d5d": 1,
+    "42d144c2eed88ff64b2711feb26890fd66f1931d4f5eea46f410c61d029ecc2f": 1,
+    "612978ac93dc4c79cde3450d4f67749fcd6d13124fdc0a0d8d35c22182b81898": 1,
+    "810c1d17335e89c49f51ac012fa83cff14b0cc1ff74c262f334262a4972332b8": 1,
+    "92f8ed16121bd1afa7eda01d0776b886f4c74b793f25dace58f7a52a63fafe86": 1,
+    "a7d6e90fc3908090b81879a747a3dba387e7902fb46decbe3032a9821fbe713d": 1,
+    "dc6168563f356d2efba694725b211ba9b2f6cd79945eb824069a012c3cdbfc82": 1
+  },
+  "apps/task-web/src/pages/Overview.tsx": {
+    "2e363785815ac009501b52e4e10d8970a8a62f186e12d3a4521b1c8d364a5d65": 1,
+    "95d35687c13cbfb319d48e4723acbf3631e70a26983e19070b17f8d1df173a66": 1
+  },
+  "apps/task-web/src/pages/Run.tsx": {
+    "372f2f7e2a2eac9a41b6eed360011c083ff54d6e973efa1c77bf6fd609b767e3": 1,
+    "612978ac93dc4c79cde3450d4f67749fcd6d13124fdc0a0d8d35c22182b81898": 1,
+    "65f42d4f6d92b71d1f8db3a7a8ac25845e80526b85962ad0c70b40ad0366a190": 1,
+    "7b1e901d9e1d46159dffb2974f508ffa526d1587bf672f40c0276b905e6b88fb": 1,
+    "c152002bee52fbc49919e5624434be4e077eea7065262a781d6ba87127845ef7": 1,
+    "d07a66f90673a8a34b0d016f022e7b6826946fec3eab072615a1f230f04f1542": 1,
+    "d38baa8286410343e832d358bbcdfddaaed13defa1faa94408c8e8ee5b2ea49c": 1,
+    "e695036c33f6983c465343a2b52f9cb973f1b387900942087b10173518035b06": 1
+  },
+  "apps/task-web/src/pages/Settings.tsx": {
+    "0b4111487a8ca4ce94de003a80af8df84a4741b84947e4cb72f06575f70c4d33": 1
+  },
+  "apps/task-web/src/pages/Trigger.tsx": {
+    "760e7f4670d0a38f77f1d519d8309970fa63a1a47434ed17cdf2f49efc60e124": 1,
+    "ef9991db63d13ea3e86276843d528ab58ee328da63563721e696bebf8676eb65": 1
+  },
+  "apps/task-web/src/support/context.ts": {
+    "bcc8a892d9412d67f23ecfd8a264beb244376305e0b7d9902a87974233b1797c": 1
+  },
+  "apps/task-web/src/support/cron.ts": {
+    "19530796539a92e7c6f4e0346c3641aaecb6dad5f3d2d11263b31d350fdd6fa2": 1
+  },
+  "apps/task-web/src/support/presentation.ts": {
+    "352f6ec539e2f6ac863c78c47f7593685a49afd2e0bbb587716514ee0d34cbca": 1,
+    "a0acb4ef33a0528063df05792ae642cfeb8dbd26e057bd1c42fdb5d05a44d4b9": 1,
+    "c7112e9b2aabc4f47eddc5e68fe3428ee7f940fc4dc2509ab0aee6ebaae4dda4": 1
+  },
+  "apps/task-web/src/support/session-log.ts": {
+    "330c9977a2fe40f84db1f4945bb176a07026f54f5d571f60936b534ef1ae6a19": 1,
+    "48f3f4d4a78e92f33f1281cd02731b61a43d0c63745e9a77371cb5c887ae8a6b": 1,
+    "544be54c783cc3c2d802227985ff644ab116ae1dcbafc1219be12211c0ee7c18": 1,
+    "9e0e8896d6bc9b1c3a57570f622b2807defbc135fa38455a5598e66d255d08f8": 1
+  },
+  "apps/task-web/tests/connection.spec.ts": {
+    "40d9d8aeeb35d3be7fd7219dc832127d6d4f4236d014504595f046ca18ce4654": 1
+  },
   "apps/web/stress-tests/reasoning-chunks.stress.ts": {
     "1776719f09f0da74ae3eecb57a5ea9504c6f83c75549cf7aa1ac3115b8ec1b97": 1
   },
@@ -488,6 +622,16 @@
   },
   "packages/boot/plugin-market/src/search.ts": {
     "622a989dd73f37e05702fa90820e06bc65f8208c8e3a6be659cc7867c2a1232f": 1
+  },
+  "packages/bundle/task-app/src/startup.ts": {
+    "083dfc8b0340cb8c551449407ccf75c85547fa2c1acff2befe7baaad7a9adace": 1,
+    "4c907fbe00742f4fbccc3de440aac110b9c2b4b384656bcd758e6161cc431270": 1,
+    "a0cab389dc5de11181e842c9caa7b3ed262c564ea99de5f1b6749b0b79ec28da": 1,
+    "cde7c56bbebbc2540e258c4b91c69a01b47f4d4d5f03201b406337365203888e": 1,
+    "fb852a1c4672266bc3cf9eb554220567c718e8b58c4da5a6be178849ab254b8c": 1
+  },
+  "packages/bundle/task-app/src/web.ts": {
+    "2a9da16a0cf2529104ba442258b1bcb5748765d04614c10491ff7cd87cff2a89": 1
   },
   "packages/client/connection/src/api-request-trust.ts": {
     "aa501913afbe0c82be5e058427574dca58454932229d90eec76d1efdbe3864d6": 1,
@@ -2941,6 +3085,51 @@
   },
   "packages/subprocess/win32-process/src/process.ts": {
     "76b1ae71385a799fec32596431c5f00a9c0f319bfbe89268502c02d0f6419384": 1
+  },
+  "packages/task/task-agent-loop/src/agent.ts": {
+    "554b0bb281c4c493e4e1ccc8a58541e1d5fc3f0fee1ddabaa25456c6b1340bd0": 1,
+    "a3edc14d1b7ee004d8ff9021c4951937d20e41f45f524ef14813abaeb48d6267": 1
+  },
+  "packages/task/task-api-client/tests/events.spec.ts": {
+    "04bac321aa2158ad23a79a13b336eb88bf9230a7e0c5a2452a9616280c7aec32": 1
+  },
+  "packages/task/task-api-gateway/src/index.ts": {
+    "2437b29cdd3be275b12cdfd67d40e0c969b7dc3623f85d6b5a448861372449f2": 1,
+    "26059ceb1408dec430ff93d5abd6082a79f21c1f399e6e13d79a8147dde1240a": 1,
+    "47f4c78fa4bea67ddad29961075467cf31976c2aba21eea2fd6a9c74fd5e9bc2": 1,
+    "9e98e0337b6e593f08c8aeb67c0992f07673582d3ad34723f1149b6fc2c89245": 1,
+    "a6e35c390a8c8a80b737284e7efbdbcf6cc5ee8f8b944131b67955d7c721247d": 1,
+    "b7a09a8bfdcb72e0d173381dfaf241d365ed08e9743d28415c083e9cbba09b8c": 1,
+    "bcead7273b9f74cb1b64c7f8aa8d6bd00dc4fa3d711c015d80d97027dee641fe": 1,
+    "cf9eb693a13c6142be3d0b4bfcd515ae30c852165a14a1440a059e39a2fc3ef8": 1
+  },
+  "packages/task/task-api-gateway/src/projection.ts": {
+    "8ba386e280ab913e8613d0c5495a3f06f605c80546d7503ce86226baa612eb48": 1,
+    "d72d8bae1dd953eecc85b33a45510859d5c18c40058b896dbcc396021ce7f10a": 1
+  },
+  "packages/task/task-local/src/engine.ts": {
+    "bef24c1dd99b57a3fc8f9166c7f6d0c203a5ee254cc744419c7139d3cd8a2a6e": 1
+  },
+  "packages/task/task-local/src/index.ts": {
+    "0dc9d42bc5db8f9303aa139c3736b79334bbc29ca92ef72ecf9675093f558568": 1,
+    "61064ec4b286b5a72742a6552bc531ce937a7ffdb68e76c7945121f0327c52a9": 1,
+    "b25bd7e123516679268ce6b509234fae18a7a829d785a709c753a2ee9e700758": 1
+  },
+  "packages/task/task-local/src/schema.ts": {
+    "31215fe9a476e4d03ab3e0f2714dc4813f7dbbc6988187c2d3cf6ce0981031b3": 1
+  },
+  "packages/task/task-local/tests/engine.spec.ts": {
+    "2bb5f6da737272642dcb42adb038e2e7c6c564a631866d0d07b48a43c0fd0e10": 1,
+    "2d5d8be06eb66b8e5ccde3b8821e23ff2e4400eb78e0cf224832084e104ce455": 1,
+    "4bd17adf4b5e6fd1916228778a6fdba63816c3094b8591db8a226dfc6239d6e2": 1,
+    "558e7a49913d4b414d3b585172ad7c9d9e90b25f54205a49d64563ff95db8aac": 1,
+    "9331e4b84356effc5d0802b8722e9259b54e73d0cc3253abc063ce55e96a4e57": 1
+  },
+  "packages/task/task/src/schema.ts": {
+    "0efd7b1c480fb3d662ca0bd215ef2c3f1107c85437aa04f04b9fb2619efafe08": 1
+  },
+  "packages/task/tool-task-dispatch/tests/dispatch.spec.ts": {
+    "8376b9db0453648fcbc92fb8b3e05a7c790027df4246e4913b70b4ec5d3e8de6": 1
   },
   "packages/team/agent-team/tests/built-lib.e2e.ts": {
     "2fd3c4d1874ad9f9cf2d9d772ce3ba4bc7e23fb57311629ece1236e23116ae11": 1

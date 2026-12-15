@@ -9,10 +9,13 @@ import { createHash, randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import { parseEntryYaml, stringifyEntryYaml } from '@deepseek-ai/cordis-plugin-include'
 import AgentPresetRegistry, {
-  entryListProblem, type AgentPreset, type Config, type PresetDefinition,
+  entryListProblem, type AgentPreset, type Config as AgentPresetRegistryConfig, type PresetDefinition,
 } from '@deepseek-ai/dsh-agent-preset-registry'
 import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
 import { z } from 'zod'
+
+/** Task preset registry configuration, identical to the shared registry configuration. */
+export type Config = AgentPresetRegistryConfig
 
 /** Registration ids this registry reserves for recorded revisions; hidden from every roster read. */
 const REVISION_PREFIX = 'task-revision:'

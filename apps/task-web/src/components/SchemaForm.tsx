@@ -171,7 +171,7 @@ export function validateSchema(node: SchemaNode, value: Json | undefined, root: 
     if (typeof resolved['pattern'] === 'string') {
       try {
         if (!new RegExp(resolved['pattern'], 'u').test(value)) errors.set(path, messages.invalid)
-      } catch {
+      } catch (_patternUnsupported) {
         // An ECMAScript-incompatible pattern stays a server-side check.
       }
     }

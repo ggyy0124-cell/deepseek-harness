@@ -824,7 +824,7 @@ export class TaskApiGateway extends Service {
         this.ctx.logger.info(
           `task.api.request ${JSON.stringify({ requestId, operation, status: response.headersSent ? response.statusCode : status, failureCode, durationMs: Date.now() - started })}`,
         )
-      } catch {
+      } catch (_diagnosticSinkFailed) {
         /* Diagnostic exporter failures cannot invalidate an already committed command. */
       }
     }

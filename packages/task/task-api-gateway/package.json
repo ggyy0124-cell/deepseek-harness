@@ -15,9 +15,11 @@
     "./auth-store": {
       "types": "./lib/types/auth.d.ts",
       "default": "./lib/auth.js"
-    }
+    },
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/auth.js",
     "lib/types/**/*.d.ts",

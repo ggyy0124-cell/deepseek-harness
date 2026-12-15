@@ -2,6 +2,7 @@
 import { Context, FiberState, Service, type Fiber } from '@deepseek-ai/cordis'
 import Schema from '@deepseek-ai/schemastery'
 import { statfs } from 'node:fs/promises'
+import type { StatsFs } from 'node:fs'
 import { dirname } from 'node:path'
 import type {} from '@deepseek-ai/dsh-cmdline'
 import TaskService, {
@@ -323,12 +324,12 @@ export class LocalTaskService extends TaskService {
     return async () => { await dispose() }
   }
   override async diagnostics() {
-    let storage = null
+    let value: StatsFs | undefined
     try {
-      const value = await statfs(dirname(this.deployment.path))
-      storage = { availableBytes: value.bavail * value.bsize, totalBytes: value.blocks * value.bsize,
-        pressure: value.blocks === 0 || value.bavail / value.blocks < this.deployment.diskFreeRatio }
-    } catch { /* Disk statistics may be unavailable; absence stays explicit in diagnostics. */ }
+      value = await statfs(dirname(this.deployment.path))
+    } catch (_statisticsUnavailable) { /* Disk statistics may be unavailable; absence stays explicit in diagnostics. */ }
+    const storage = value === undefined ? null : { availableBytes: value.bavail * value.bsize, totalBytes: value.blocks * value.bsize,
+      pressure: value.blocks === 0 || value.bavail / value.blocks < this.deployment.diskFreeRatio }
     return { ...this.engine.diagnostics(), scheduler: this.scheduler.state, storage }
   }
   override getRetirement(id: TaskDefinitionId) { return this.database.retirement(id) }

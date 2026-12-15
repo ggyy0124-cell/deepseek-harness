@@ -1045,8 +1045,8 @@ button.tw-stat:focus-visible { outline: 2px solid var(--dsw-alias-state-business
   .tw-rightbar-handle { display: none; }
 
   /* The Modal layer pads every edge; a phone shows the wide and medium dialogs as bottom sheets and settings as a full page. */
-  :has(> [role='dialog'].tw-dialog-wide), :has(> [role='dialog'].tw-dialog-medium) { align-items: flex-end; padding: 24px 0 0; }
-  :has(> [role='dialog'].tw-settings-dialog) { padding: 0; }
+  [role='presentation']:has(> [role='dialog'].tw-dialog-wide), [role='presentation']:has(> [role='dialog'].tw-dialog-medium) { align-items: flex-end; padding: 24px 0 0; }
+  [role='presentation']:has(> [role='dialog'].tw-settings-dialog) { padding: 0; }
   [role='dialog'].tw-dialog-wide, [role='dialog'].tw-dialog-medium {
     width: 100%; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: calc(24px + env(safe-area-inset-bottom));
   }

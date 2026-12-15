@@ -21,9 +21,11 @@
     "./administration": {
       "types": "./lib/types/administration.d.ts",
       "default": "./lib/administration.js"
-    }
+    },
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/startup.js",
     "cordis.patch.yml",
