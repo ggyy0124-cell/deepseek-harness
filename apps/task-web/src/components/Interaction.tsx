@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
 import {
   Button, IconQuestionOutlineRegular, IconRefreshOutlineRegular, IconWarningTriangleOutlineRegular, Tag,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useApp } from '../app/context.tsx'
 import { commandKey, describeFailure, isProblem } from '../support/connection.ts'

@@ -1,7 +1,7 @@
 /** Form controls generated from plugin JSON Schemas, including the Task `x-dsh-widget` annotations. */
 import { useEffect, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import { Button, IconRefreshOutlineRegular, Pill, Switch, Tag } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconRefreshOutlineRegular, Pill, Switch, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { sendOnEnter } from '../support/keys.ts'
 import type { Json } from '../support/types.ts'

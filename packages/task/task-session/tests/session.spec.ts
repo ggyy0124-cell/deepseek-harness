@@ -1,40 +1,53 @@
 /** Task Session replacement authorization behavior. */
 import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { Session, SessionId } from '@deepseek-ai/dsh-session'
+import { brandString } from '@deepseek-ai/dsh-brand'
+import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { buildSessionHeader, type SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionData } from '@deepseek-ai/dsh-session-data'
+import SessionStore from '@deepseek-ai/dsh-session-store'
 import TaskSessionStore, { taskSessionStore } from '@deepseek-ai/dsh-task-session'
 import { describe, expect, it } from 'vitest'
+
+const id = (value: string): SessionId => brandString<SessionId>(value)
+
+async function dataFor(ctx: Context, value: string): Promise<SessionData> {
+  const provider = ctx.get('sessionData')
+  if (!(provider instanceof MemorySessionDataService)) throw new Error('memory Session data required')
+  return await provider.create(buildSessionHeader(id(value)))
+}
 
 describe('TaskSessionStore', () => {
   it('checks owned mutations and removes an effect-scoped policy', async () => {
     const ctx = new Context()
+    await ctx.plugin(MemorySessionDataService)
     await ctx.plugin(TaskSessionStore)
     let allowed = false
     const remove = taskSessionStore(ctx).guardMutations(
-      id => id.startsWith('owned-'),
+      sessionId => sessionId.startsWith('owned-'),
       () => { if (!allowed) throw new Error('owner required') },
     )
 
-    expect(() => ctx.sessions.create(SessionId('free'))).not.toThrow()
-    expect(ctx.sessions.create().id).toBeTruthy()
-    expect(ctx.sessions.prepare().id).toBeTruthy()
-    expect(() => ctx.sessions.create(SessionId('owned-create'))).toThrow('owner required')
-    expect(() => ctx.sessions.prepare(SessionId('owned-prepare'))).toThrow('owner required')
-    expect(() => ctx.sessions.enter(Session.create(SessionId('owned-enter')))).toThrow('owner required')
-    expect(() => ctx.sessions.fork(Session.create(SessionId('owned-source')))).toThrow('owner required')
-    expect(() => ctx.sessions.fork(Session.create(SessionId('free-source')), undefined, SessionId('owned-child')))
-      .toThrow('owner required')
+    const free = ctx.sessions.prepare(await dataFor(ctx, 'free'), { mode: 'create' })
+    expect(free.id).toBe('free')
+    const ownedData = await dataFor(ctx, 'owned-prepare')
+    expect(() => ctx.sessions.prepare(ownedData, { mode: 'create' })).toThrow('owner required')
 
     allowed = true
-    expect(ctx.sessions.create(SessionId('owned-allowed')).id).toBe('owned-allowed')
-    expect(ctx.sessions.fork(SessionId('owned-allowed')).id).not.toBe('owned-allowed')
+    const owned = ctx.sessions.prepare(ownedData, { mode: 'create' })
+    allowed = false
+    expect(() => ctx.sessions.enter(owned)).toThrow('owner required')
+    allowed = true
+    const detach = ctx.sessions.enter(owned)
+    detach()
     remove()
     allowed = false
-    expect(ctx.sessions.create(SessionId('owned-after-remove')).id).toBe('owned-after-remove')
+    expect(ctx.sessions.prepare(await dataFor(ctx, 'owned-after-remove'), { mode: 'create' }).id).toBe('owned-after-remove')
     await ctx.fiber.dispose()
   })
 
   it('rejects a composition that retained the ordinary provider', async () => {
     const ctx = new Context()
+    await ctx.plugin(MemorySessionDataService)
     await ctx.plugin(SessionStore)
     expect(() => taskSessionStore(ctx)).toThrow('requires @deepseek-ai/dsh-task-session')
     await ctx.fiber.dispose()

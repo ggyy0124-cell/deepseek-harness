@@ -95,7 +95,7 @@ describe('Local Task provider', () => {
         const next = vi.fn(async () => ({ kind: 'enter' as const, messages: [] }))
         expect(await ctx.waterfall('agent/pre-step', { agent, turn: 0, step: 0, messages: [], signal: stage.signal }, next)).toEqual({ kind: 'enter', messages: [] })
         expect(next).toHaveBeenCalledOnce()
-        const result = await ctx.tools.execute({ agent, callId: ToolCallId('admitted'), name: 'unknown', arguments: {}, signal: stage.signal })
+        const result = await ctx.tools.execute({ agent, calls: [{ type: 'tool-call', id: ToolCallId('admitted'), name: 'unknown', arguments: '{}' }], signal: stage.signal })
         expect(JSON.stringify(result)).not.toContain('not admitted')
         const child = await ctx.tasks.dispatch(stage.run.sessionId, request('child'), null)
         const approval = await ctx.waterfall('approval/request', { agent, toolName: 'publish', signal: stage.signal }, async () => 'unavailable')
@@ -195,13 +195,13 @@ describe('Local Task provider', () => {
     const run = ctx.tasks.triggerManual(id, request('waiting'), null)
     await expect.poll(() => ctx.tasks.getRun(run.id)?.status).toBe('waiting_input')
     const agent = ctx.agents.get(run.sessionId)!
-    await expect(ctx.agents.create({ sessionId: SessionId('child'), parentAgent: agent })).rejects.toThrow('dispatch ordinary work')
+    await expect(ctx.agents.create({ sessionId: SessionId('child'), meta: { parentSession: agent.id } })).rejects.toThrow('dispatch ordinary work')
     const signal = new AbortController().signal
     expect(await ctx.waterfall('agent/pre-step', { agent, turn: 0, step: 0, messages: [], signal }, async () => ({ kind: 'enter', messages: [] })))
       .toEqual({ kind: 'reject' })
-    const result = await ctx.tools.execute({ agent, callId: ToolCallId('waiting'), name: 'unknown', arguments: {}, signal })
+    const result = await ctx.tools.execute({ agent, calls: [{ type: 'tool-call', id: ToolCallId('waiting'), name: 'unknown', arguments: '{}' }], signal })
     expect(JSON.stringify(result)).toContain('not admitted')
-    const ordinary = await ctx.tools.execute({ callId: ToolCallId('unowned'), name: 'unknown', arguments: {}, signal })
+    const ordinary = await ctx.tools.execute({ calls: [{ type: 'tool-call', id: ToolCallId('unowned'), name: 'unknown', arguments: '{}' }], signal })
     expect(JSON.stringify(ordinary)).not.toContain('not admitted')
   })
 

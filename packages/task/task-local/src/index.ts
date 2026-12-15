@@ -148,10 +148,13 @@ export class LocalTaskService extends TaskService {
           throw new Error('task child Session is not admitted by its owning model operation')
       },
     )
-    taskAgentRegistry(ctx).guardCreation((initiator, parent, childId, operation) => {
-      const parentRun = parent === undefined ? undefined : this.forSession(parent.id)
+    taskAgentRegistry(ctx).guardCreation((initiator, creator, childId, operation) => {
       const initiatorRun = initiator === undefined ? undefined : this.forSession(initiator.id)
-      const parentChild = parent === undefined ? undefined : this.database.child(parent.id)
+      // Resume has no Session header yet: a Task child's durable record names its creating Run, else the initiator resumes.
+      const resumed = operation === 'resume' && creator === undefined ? this.database.child(childId) : undefined
+      const parentRun = resumed !== undefined ? this.database.run(resumed.runId)
+        : creator !== undefined ? this.forSession(creator) : operation === 'resume' ? initiatorRun : undefined
+      const parentChild = creator === undefined ? undefined : this.database.child(creator)
       const initiatorChild = initiator === undefined ? undefined : this.database.child(initiator.id)
       if (parentRun !== undefined && parentRun.id === initiatorRun?.id) {
         const model = access.modelOwner()
@@ -248,7 +251,7 @@ export class LocalTaskService extends TaskService {
       return run !== undefined && run.status !== 'running' ? 'Task execution is not admitted' : undefined
     })
     ctx.on('internal/status', (fiber) => {
-      if (fiber === ctx.root.fiber && fiber.state === FiberState.UNLOADING) {
+      if (fiber === ctx[Context.root].fiber && fiber.state === FiberState.UNLOADING) {
         void this.scheduler.close()
         void this.engine.shutdown().catch((error: unknown) => {
           ctx.logger.error(`task.shutdown.failed ${String(error)}`)

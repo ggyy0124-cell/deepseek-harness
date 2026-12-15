@@ -1,6 +1,6 @@
 /** Run attachment list, downloads and uploads. */
 import { useRef, useState, type DragEvent } from 'react'
-import { IconDownloadOutlineRegular, IconPaperclipOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconDownloadOutlineRegular, IconPaperclipOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useApp } from '../app/context.tsx'
 import { commandKey, describeFailure } from '../support/connection.ts'

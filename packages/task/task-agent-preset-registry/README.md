@@ -43,7 +43,7 @@ Mounting rejects a revision whose rows fail or keep waiting for a service after 
 <a id="further-exploration"></a>
 ## Further Exploration
 
-The shared [preset registry](../../preset/agent-preset-registry/README.md) owns declarations and revisions; the [declarative preset decision](../../../.agents/notes/implemented/architecture/2026-09-18-declarative-agent-presets.md) explains them. The [Task merge note](../../../.agents/notes/implemented/architecture/2026-09-29-task-profile-upstream-0-1-7-merge.md) explains why Task runs record revisions over declarations.
+The shared [preset registry](../../preset/agent-preset-registry/README.md) owns declarations and revisions; the [declarative preset decision](../../../.agents/notes/archived/architecture/2026-09-18-declarative-agent-presets.md) explains them. The [Task merge note](../../../.agents/notes/implemented/architecture/2026-09-29-task-profile-upstream-0-1-7-merge.md) explains why Task runs record revisions over declarations.
 
 -----
 

@@ -1,5 +1,5 @@
 /** Toolbar above the trajectory timeline: axis choice, fold buttons and search. */
-import { IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconSearchOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconSearchOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 
 /** Foldable parts of the ledger and whether all of them are folded. */

@@ -1,7 +1,7 @@
 /** Parts of the record inspector shared by its message, tool call and request views. */
 import { useMemo, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import { IconChevronRightOutlineRegular, JsonTree, type JsonTreeLabels } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconChevronRightOutlineRegular, JsonTree, type JsonTreeLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { formatInstant } from '../support/format.ts'
 import { preferences } from '../support/preferences.ts'

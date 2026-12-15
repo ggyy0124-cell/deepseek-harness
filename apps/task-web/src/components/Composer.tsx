@@ -1,6 +1,6 @@
 /** Supplemental input of an open Run: text or a form, plus files that upload when the input is sent. */
 import { useLayoutEffect, useRef, useState, type ClipboardEvent, type DragEvent, type ReactNode } from 'react'
-import { Button, IconCloseOutlineRegular, IconPaperclipOutlineRegular, IconSendOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconCloseOutlineRegular, IconPaperclipOutlineRegular, IconSendOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useApp } from '../app/context.tsx'
 import { commandKey, describeFailure } from '../support/connection.ts'

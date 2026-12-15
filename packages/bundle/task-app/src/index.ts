@@ -14,7 +14,11 @@ export const inject = ['webServer', 'taskGateway']
  */
 export function apply(ctx: Context): void {
   const root = resolveTaskWebRoot()
-  ctx.effect(() => ctx.webServer.registerFallback((request, response) => serveTaskWeb(request, response, root)), 'task-web.assets')
+  // The static client is public; the Task API authenticates every request itself.
+  ctx.effect(() => ctx.webServer.registerFallback({
+    handler: (request, response) => serveTaskWeb(request, response, root),
+    auth: 'anonymous',
+  }), 'task-web.assets')
   const ready = ctx.get('appReady')
   if (ready !== undefined) ctx.effect(() => ready.onReady(() => {
     const { host, port } = ctx.webServer

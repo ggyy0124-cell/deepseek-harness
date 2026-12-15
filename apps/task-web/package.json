@@ -1,7 +1,7 @@
 {
   "name": "@deepseek-ai/dsh-task-web-frontend",
   "description": "Task Web client: vite build of the browser console served by the Task Profile at its gateway origin",
-  "version": "0.2.1-rc.2-task.0.0.14",
+  "version": "0.3.0-rc.2",
   "publishConfig": {
     "access": "public"
   },
@@ -32,11 +32,11 @@
     "@vitejs/plugin-react": "^4.0.0",
     "clsx": "^2.0.0",
     "playwright": "^1.49.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^6.0.3",
-    "vite": "^6.0.0",
-    "vitest": "^4.1.8",
-    "zod": "^4.3.6"
+    "vite": "^6.4.3",
+    "vitest": "^4.1.11",
+    "zod": "4.6.6"
   }
 }

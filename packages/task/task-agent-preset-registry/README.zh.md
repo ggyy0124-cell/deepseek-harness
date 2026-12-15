@@ -43,7 +43,7 @@ Task Profile 在相同的 `agentPresets` 服务键下挂载此注册表，替代
 <a id="further-exploration"></a>
 ## 延伸阅读
 
-共享的 [preset 注册表](../../preset/agent-preset-registry/README.zh.md)负责声明与版本；[声明式 preset 决策](../../../.agents/notes/implemented/architecture/2026-09-18-declarative-agent-presets.zh.md)说明其设计。[Task 合并记录](../../../.agents/notes/implemented/architecture/2026-09-29-task-profile-upstream-0-1-7-merge.zh.md)说明 Task 执行为何在声明之上记录版本。
+共享的 [preset 注册表](../../preset/agent-preset-registry/README.zh.md)负责声明与版本；[声明式 preset 决策](../../../.agents/notes/archived/architecture/2026-09-18-declarative-agent-presets.md)说明其设计。[Task 合并记录](../../../.agents/notes/implemented/architecture/2026-09-29-task-profile-upstream-0-1-7-merge.zh.md)说明 Task 执行为何在声明之上记录版本。
 
 -----
 

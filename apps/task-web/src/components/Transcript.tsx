@@ -1,7 +1,7 @@
 /** Read-only rendering of a Run's conversation: stage instructions, Agent turns and the inputs people gave. */
 import { useMemo, useState, type ReactNode } from 'react'
 import { IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconInfoOutlineRegular, IconThinkOutlineRegular,
-  IconCodeOutlineRegular, Tag } from '@deepseek-ai/dsh-client-ui-primitives'
+  IconCodeOutlineRegular, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useApp } from '../app/context.tsx'
 import { bytes, elapsed, fileKind, formatDuration, formatTime } from '../support/format.ts'

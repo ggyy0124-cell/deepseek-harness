@@ -1,6 +1,6 @@
 /** Inspector of one trajectory record or model request, shown in the Run sidebar. */
 import { useState, type ReactNode } from 'react'
-import { IconCodeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconCodeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import {
   findSubject, locationOf, requestId, sourceLabel, statusOf, tabsOf, type DetailTab, type Subject,

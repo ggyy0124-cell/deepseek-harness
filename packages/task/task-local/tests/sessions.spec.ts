@@ -17,6 +17,8 @@ import LlmRuntime from '@deepseek-ai/dsh-llm'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import TaskSessionStore, { taskSessionStore } from '@deepseek-ai/dsh-task-session'
 import TaskAgentRegistry from '@deepseek-ai/dsh-task-agent'
 import TaskAgentLoop from '@deepseek-ai/dsh-task-agent-loop'
@@ -47,8 +49,10 @@ async function harness() {
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt, {})
   await ctx.plugin(ToolRuntime, {})
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(TaskAgentRegistry)
   await ctx.plugin(TaskJsonlPersistence, { root: join(directory, 'sessions'), compression: 'none' })
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(TaskAgentLoop, { agents: [] })
   await ctx.plugin(AgentDefaultModel, { provider: 'mock', model: 'mock' })
   await ctx.plugin(TaskAgentPresetRegistry, { default: 'test' })

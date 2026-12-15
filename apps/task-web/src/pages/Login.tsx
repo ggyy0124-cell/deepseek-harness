@@ -1,6 +1,6 @@
 /** Launch-link and password login and connection states shown before the application frame. */
-import { useState, type FormEvent, type ReactNode } from 'react'
-import { Button, IconCheckOutlineRegular, IconLinkOutlineRegular, IconUserOutlineRegular, IconWarningOutlineRegular, IconWarningTriangleOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { useState, type SubmitEvent, type ReactNode } from 'react'
+import { Button, IconCheckOutlineRegular, IconLinkOutlineRegular, IconUserOutlineRegular, IconWarningOutlineRegular, IconWarningTriangleOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import type { ConnectionState, LoginFailure, TaskConnection } from '../support/connection.ts'
 import { useStore } from '../support/store.ts'
@@ -80,7 +80,7 @@ function PasswordForm({ connection }: { connection: TaskConnection }) {
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState<LoginFailure | null>(null)
-  const submit = (event: FormEvent) => {
+  const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (busy || username === '' || password === '') return
     setBusy(true)

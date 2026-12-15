@@ -6,7 +6,7 @@ import clsx from 'clsx'
 import {
   IconChevronLeftOutlineRegular, IconDataOutlineRegular, IconGaugeOutlineRegular, IconListPenOutlineRegular, IconPanelLeftOutlineRegular,
   IconPlayOutlineRegular, IconQuestionOutlineRegular, IconQueueOutlineRegular,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { Link, paths, useRouter } from '../support/router.tsx'
 import { useApp, useShared } from './context.tsx'

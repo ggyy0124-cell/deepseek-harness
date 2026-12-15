@@ -269,9 +269,9 @@ describe('Task child Agents', () => {
     ], {
       probe: async (ctx, agent) => {
         const attempts = [
-          () => ctx.agents.enter(stub<Agent>({ id: SessionId('unreserved') }), agent),
-          () => ctx.agents.resume({ resumeSessionId: SessionId('resumed'), parentAgent: agent }),
-          () => ctx.agents.create({ sessionId: SessionId('failed'), parentAgent: agent, setup: () => { throw new Error('setup failed') } }),
+          () => ctx.agents.enter(stub<Agent>({ id: SessionId('unreserved'), session: stub<Agent['session']>({ header: stub<Agent['session']['header']>({ parentSession: agent.id }) }) })),
+          () => ctx.agents.resume({ resumeSessionId: SessionId('resumed') }),
+          () => ctx.agents.create({ sessionId: SessionId('failed'), meta: { parentSession: agent.id }, setup: () => { throw new Error('setup failed') } }),
         ]
         for (const attempt of attempts) {
           try { await attempt() } catch (error) { rejected.push((error as Error).message) }
@@ -306,11 +306,11 @@ describe('Task child Agents', () => {
         const db = new DatabaseSync(join(directory, 'tasks.sqlite'))
         const [child] = db.prepare('SELECT session_id FROM task_children ORDER BY rowid').all() as { session_id: string }[]
         db.close()
-        const holder = await ctx.agents.create({ sessionId: SessionId('holder'), parentAgent: agent })
-        try { await ctx.agents.resume({ resumeSessionId: SessionId(child!.session_id), parentAgent: agent }) }
+        const holder = await ctx.agents.create({ sessionId: SessionId('holder'), meta: { parentSession: agent.id } })
+        try { await ctx.agents.resume({ resumeSessionId: SessionId(child!.session_id) }) }
         catch (error) { outcomes.push((error as Error).message) }
         await holder.dispose()
-        const resumed = await ctx.agents.resume({ resumeSessionId: SessionId(child!.session_id), parentAgent: agent })
+        const resumed = await ctx.agents.resume({ resumeSessionId: SessionId(child!.session_id) })
         outcomes.push(resumed.agent.id)
         await resumed.dispose()
       },
@@ -337,7 +337,7 @@ describe('Task child Agents', () => {
     }, { timeout: 4000 }).toBeDefined()
     const ordinary = ctx.tasks.listRuns().find(run => run.kind === 'ordinary')!
     const parent = ctx.agents.get(ordinary.sessionId)!
-    expect(() => ctx.agents.withInitiator(parent, () => ctx.agents.enter(stub<Agent>({ id: SessionId('outside') }), parent)))
+    expect(() => ctx.agents.withInitiator(parent, () => ctx.agents.enter(stub<Agent>({ id: SessionId('outside'), session: stub<Agent['session']>({ header: stub<Agent['session']['header']>({ parentSession: parent.id }) }) }))))
       .toThrow('task child Agents require an admitted model operation')
     await ctx.tasks.cancel(ordinary.id)
   })
@@ -363,7 +363,7 @@ describe('Task child Agents', () => {
       ['Explore two branches.', toolCallResponse('probe', 'probe', {})],
       ['probed', textResponse('parent complete')],
     ], {
-      probe: async (ctx, agent) => { await ctx.agents.create({ sessionId: SessionId('leaked'), parentAgent: agent }) },
+      probe: async (ctx, agent) => { await ctx.agents.create({ sessionId: SessionId('leaked'), meta: { parentSession: agent.id } }) },
     })
     ctx.tasks.triggerManual(id, request('leaked'), null)
     await expect.poll(() => ctx.tasks.listRuns().find(run => run.kind === 'ordinary')?.status, { timeout: 4000 }).toBe('blocked')

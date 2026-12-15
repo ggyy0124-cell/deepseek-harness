@@ -1,6 +1,6 @@
 /** Inbox: waiting business replies, tool approvals and Agent questions across Runs. */
 import { useState } from 'react'
-import { IconQuestionOutlineRegular, IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { IconQuestionOutlineRegular, IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT } from '../i18n/index.ts'
 import { useShared } from '../app/context.tsx'
 import { definitionTitle, failureText, runName } from '../support/format.ts'

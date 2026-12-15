@@ -3,35 +3,28 @@
     "original": "packages/core/agent-loop/src",
     "copy": "packages/task/task-agent-loop/src",
     "path": "agent.ts",
-    "originalSha256": "4add12f5c22bb1b8cf1dbc239c9b09fa3351feff2c936cb2b8900036468bd01b",
-    "copySha256": "b6090e9df3b3671feebaa2dbc7bb5bdf0f44f34eb96f5c6b90d67a68eabe8584"
+    "originalSha256": "6e898110ede40ecd996d4a2fdc3441a8b4318b5a89ce8f90af521de4b93d3ae2",
+    "copySha256": "300894221fa074ae76774672a580fbf6e08d9a18f4abed2705d0686b4e5964e9"
   },
   {
     "original": "packages/core/agent-loop/src",
     "copy": "packages/task/task-agent-loop/src",
     "path": "constants.ts",
-    "originalSha256": "435d31d3c8740f5ebaefa5c12f22d7cda8ea8c6d018e6fcda459161174ecc971",
-    "copySha256": "ab893720b893575928a7ac0343b76cc64c5cfb36eefb165a751923419a2d57d9"
+    "originalSha256": "a5e0602998da1c7256a070d161d3f704d6792b7e8e39424cc34a1bc8e7dd0ae2",
+    "copySha256": "bf6fff75f3338367bbf396a6a10cd1a964618f5f03baeb35f5c8e6ccbaa6ada1"
   },
   {
     "original": "packages/core/agent-loop/src",
     "copy": "packages/task/task-agent-loop/src",
     "path": "inbox.ts",
-    "originalSha256": "70c07ea75ebcf18df353bbccf7c2aa3ecf6cb0d687b96e3520b675680c29f662",
-    "copySha256": "6c638227ee27bd94ac13d157fd189f613dc86d5ea477b82b8d788653afba75c4"
+    "originalSha256": "85d0680d5282015d2a4ee541b7cb0f3ddeea90074f6e5042f5547c0b59f9fbd1",
+    "copySha256": "d90e3562fcd48c5395f148bb8f99c574307994a13c8a1a3667cca25ab5040e94"
   },
   {
     "original": "packages/core/agent-loop/src",
     "copy": "packages/task/task-agent-loop/src",
     "path": "index.ts",
-    "originalSha256": "3ea0262656c8ddcaa3be315c150bdc2af09371031c3c471d4ded511e21c6e86b",
-    "copySha256": "9fca9378e2d314671800b131b96f0065ca969c82ea610d20b634995a7356020c"
-  },
-  {
-    "original": "packages/core/agent-loop/src",
-    "copy": "packages/task/task-agent-loop/src",
-    "path": "tool-calls.ts",
-    "originalSha256": "5c7e8d8ff0028b436efdd13e5dffa4801d2311c211c3af039e7dab705f87b303",
-    "copySha256": "d58b74cfbe207ad4e04380d5858dd81725a2e6f7b04a1b081ab9a759d3b49407"
+    "originalSha256": "e3b6cac8c83e6d801266d3128e47bfbb4ad02b16bb260530603048d60d4e53b6",
+    "copySha256": "643eeb1d469a510d72f88dc0d71792e693739d471298fabb3a3b788aab986fc8"
   }
 ]

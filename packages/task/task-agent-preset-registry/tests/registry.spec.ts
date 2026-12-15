@@ -3,7 +3,11 @@ import { Context, type Fiber } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Group from '@deepseek-ai/cordis-plugin-group'
 import LlmRuntime from '@deepseek-ai/dsh-llm'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import { type SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
+import { brandString } from '@deepseek-ai/dsh-brand'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
@@ -34,11 +38,13 @@ async function harness(): Promise<{ ctx: Context; registryFiber: Fiber; registry
   ctx.loader.builtins.group = Group
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(SessionStore)
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt, { personaPrefix: '' })
   await ctx.plugin(ToolRuntime)
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(AgentRegistry)
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop, {})
   const registryFiber = await ctx.plugin(TaskAgentPresetRegistry, { default: 'standard' })
   return { ctx, registryFiber, registry: taskAgentPresetRegistry(ctx) }
 }
@@ -59,12 +65,12 @@ async function declare(ctx: Context, definition: PresetDefinition, base: { baseU
 
 async function agentOn(ctx: Context, id: string, revision: TaskPresetRevision): Promise<AgentHandle> {
   return await ctx.agents.create({
-    sessionId: SessionId(id),
+    sessionId: brandString<SessionId>(id),
     setup: async (agentCtx: Context) => { await taskAgentPresetRegistry(ctx).mountRevision(agentCtx, revision) },
   })
 }
 
-const tools = (ctx: Context, key: object): string[] => ctx.tools.schemas(key).map(schema => schema.name)
+const tools = (ctx: Context, key: object): string[] => ctx.tools.getAll(key).map(row => row.name)
 const presetRows = async (registry: TaskAgentPresetRegistry): Promise<string[]> => (await registry.list()).map(row => row.id)
 
 describe('recording a revision', () => {

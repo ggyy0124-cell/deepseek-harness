@@ -1,6 +1,6 @@
 /** Overview strip above the trajectory: every record on input, model and tool lanes, with drag-to-focus. */
 import { memo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT, type Messages } from '../i18n/index.ts'
 import { formatClock, formatMillis } from '../support/format.ts'
 import { LANES, type AxisRange, type Overview, type OverviewSpan } from '../support/overview.ts'

@@ -46,6 +46,15 @@
     },
     {
       "path": "../task-session"
+    },
+    {
+      "path": "../../core/session-data"
+    },
+    {
+      "path": "../../core/session-store"
+    },
+    {
+      "path": "../../util/brand"
     }
   ]
 }

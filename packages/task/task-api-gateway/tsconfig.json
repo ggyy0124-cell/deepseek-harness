@@ -61,6 +61,9 @@
     },
     {
       "path": "../../llm/token-meter"
+    },
+    {
+      "path": "../../core/session-data"
     }
   ]
 }

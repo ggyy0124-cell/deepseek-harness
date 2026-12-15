@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Button, IconEllipsisOutlineRegular, IconListPenOutlineRegular, Menu, Modal, Switch, Tag,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { useT, type Messages } from '../i18n/index.ts'
 import { useApp, useShared } from '../app/context.tsx'
 import { commandKey, describeFailure, isProblem, type RequestFailure } from '../support/connection.ts'
