@@ -18,7 +18,7 @@ import { createScope } from '@deepseek-ai/dsh-scope'
 import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import TaskAgentPresetRegistry, {
-  parseTaskPresetRevision, taskAgentPresetRegistry, type TaskPresetRevision,
+  migrateRetiredEntries, parseTaskPresetRevision, taskAgentPresetRegistry, type TaskPresetRevision,
 } from '../src/index.ts'
 
 const fixture = (path: string): string => new URL(`./fixtures/${path}`, import.meta.url).href
@@ -288,5 +288,28 @@ describe('resolving the Task registry', () => {
     await shared.plugin(SessionProjectionRegistry)
     await shared.plugin(AgentPresetRegistry, { default: 'standard' })
     expect(() => taskAgentPresetRegistry(shared)).toThrow('requires @deepseek-ai/dsh-task-agent-preset-registry')
+  })
+})
+
+describe('recorded revisions from earlier releases', () => {
+  const control = '@deepseek-ai/dsh-tool-subagent-control'
+  const listAgents = '@deepseek-ai/dsh-tool-subagent-control/list-agents'
+
+  it('drops a retired entry whose replacement is a sibling and keeps the rest of the tree', () => {
+    const expression = new Date(0)
+    const recorded = [{ name: 'group', config: [
+      { id: 'tool-subagent-control', name: control },
+      { id: 'tool-subagent-list-agents', name: listAgents },
+      { id: 'other', name: 'other', config: { when: expression, values: [1, 'two'] } },
+    ] }]
+    expect(migrateRetiredEntries(recorded)).toEqual([{ name: 'group', config: [
+      { id: 'tool-subagent-control', name: control },
+      { id: 'other', name: 'other', config: { when: expression, values: [1, 'two'] } },
+    ] }])
+  })
+
+  it('renames a retired entry without a sibling replacement', () => {
+    expect(migrateRetiredEntries([{ id: 'tool-subagent-list-agents', name: listAgents }, null]))
+      .toEqual([{ id: 'tool-subagent-list-agents', name: control }, null])
   })
 })

@@ -17,7 +17,14 @@ export default defineConfig({
   define: { __DSH_TASK_WEB_VERSION__: JSON.stringify(version) },
   // The explicit HTML entry also lets the third-party notice generator find the page.
   build: { target: 'es2022', sourcemap: true, rollupOptions: { input: { index: fileURLToPath(new URL('./index.html', import.meta.url)) } } },
-  resolve: { dedupe: ['react', 'react-dom'] },
+  resolve: {
+    dedupe: ['react', 'react-dom'],
+    // The package's built `/client` entry is a Client module-loader bundle, not an ES module; Task Web compiles its source instead.
+    alias: [{
+      find: /^@deepseek-ai\/dsh-client-ui-primitives\/client$/,
+      replacement: fileURLToPath(new URL('../../packages/client/ui-primitives/src/client/index.ts', import.meta.url)),
+    }],
+  },
   server: {
     port: 5180,
     strictPort: true,

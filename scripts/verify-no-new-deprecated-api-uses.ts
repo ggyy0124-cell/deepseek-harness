@@ -31,6 +31,7 @@ const EXCLUDED_SOURCE_GLOBS = [
   '**/tsdown.config.ts',
   'vitest.*.ts',
   'apps/web/vite.config.ts',
+  'apps/task-web/vite.config.ts',
   'apps/web/reject-react.ts',
   'native/system/scripts/**',
   'packages/tsdown.worker.ts',
