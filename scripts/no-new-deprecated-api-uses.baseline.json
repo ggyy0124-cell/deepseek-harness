@@ -109,5 +109,8 @@
   },
   "packages/subagent/subagent/src/manager.ts": {
     "5011cc2b44d3bcab11ed2a23fcedf5bde65cff1bc99d22a17cf6ad9813b328fe": 2
+  },
+  "packages/task/task-agent-loop/src/runtime-context.ts": {
+    "03abe329fed926cc46f44abfff72d2f97e52b6fcb4017df2251b711201b654f5": 1
   }
 }
